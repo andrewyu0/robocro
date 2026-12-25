@@ -284,7 +284,7 @@ export function solveLeg(knee,ankle) {
 }
 
 function leg(base,body,s) {
-	const foot = group(base,s*2.86,0,0)
+	const foot = group(base,s*rigs.natural.stance,0,0)
 	foot.rotation.y = s*.055
 	toes(foot)
 	const ankle = pivot(foot,s,[0,.78,0],.47)
@@ -295,7 +295,9 @@ function leg(base,body,s) {
 	const upper = rod(base,.68,.4,black), lower = rod(base,.34,.29,graphite)
 	const cover = oval(base,black,[0,0,0],[.96,1.93,.9])
 	const place = p => {
-		foot.position.set(s*2.86,s*.7*p.step,s*1.9*p.step)
+		const planted = p.feet?.[s<0 ? 0 : 1]
+		if (planted) foot.position.set(planted.x-p.x,planted.y,planted.z-p.z)
+		else foot.position.set(s*rigs.natural.stance,s*.7*p.step,s*1.9*p.step)
 		const a = base.worldToLocal(ankle.getWorldPosition(v()))
 		const k = base.worldToLocal(knee.getWorldPosition(v()))
 		const h = solveLeg(k,a)

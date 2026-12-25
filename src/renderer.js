@@ -172,7 +172,9 @@ export function viewport(moveTarget) {
 		model.renderPose(pose)
 		shade(pose.x,pose.z,12,12,.22)
 		const a = pose.heading * Math.PI / 180
-		for (const i of [-1,1]) {
+		if (pose.feet) {
+			for (const foot of pose.feet) shade(foot.x,foot.z,4.2,5.8,.48/(1+foot.y))
+		} else for (const i of [-1,1]) {
 			shade(pose.x + i*3.2*Math.cos(a), pose.z - i*3.2*Math.sin(a), 4.2, 5.8, .48/(1+pose.hop))
 		}
 		if (inspect) {

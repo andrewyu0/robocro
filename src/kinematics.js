@@ -8,10 +8,10 @@ export const limits = {
 export const joint = (name, value) => clamp(value, ...limits[name])
 export const nutRadius = .64
 export const rigs = {
-	natural: { headY: 21.55, headZ: 8.75, hipY: 6, hinge: 2.3, jawLength: 5.6, targetRadius: 14.3,
+	natural: { headY: 21.55, headZ: 8.75, hipY: 6, stance: 2.86, hinge: 2.3, jawLength: 5.6, targetRadius: 14.3,
 		source: {x: 3.55, y: 13.6, z: 13.1}, tray: {x: -3.8, y: 13.6, z: 13.1},
 		mass: [.22, .68, 13, -2.15, 3.6], pathRadius: 54, gap: [40,49], start: [15,-44] },
-	anime: { headY: 18.8, headZ: 1.8, hipY: 4.5, hinge: 6, jawLength: 5.7, targetRadius: 19.7,
+	anime: { headY: 18.8, headZ: 1.8, hipY: 4.5, stance: 3.22, hinge: 6, jawLength: 5.7, targetRadius: 19.7,
 		source: {x: 4.6, y: 9.25, z: 10}, tray: {x: -5, y: 9.25, z: 10},
 		mass: [.48, .42, 10.4, -.6, 2.4], pathRadius: 30, gap: [21,28], start: [5,-26] }
 }

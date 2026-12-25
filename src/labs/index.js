@@ -3,5 +3,6 @@ import { kalman } from './kalman.js'
 import { calibrate } from './calibrate.js'
 import { contact } from './contact.js'
 import { planner } from './planner.js'
+import { gait } from './gait.js'
 
-export const labs = { servo, kalman, calibrate, contact, planner }
+export const labs = { servo, kalman, calibrate, contact, planner, gait }

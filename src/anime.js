@@ -101,7 +101,7 @@ function makeWing(body, s, joints) {
 }
 
 function leg(base, s, joints) {
-	const foot = group(base, s * 3.22, 0, 0)
+	const foot = group(base, s * rigs.anime.stance, 0, 0)
 	foot.rotation.y = s * .08
 	oval(foot, rubber, [0, .78, .06], [1.65, .79, 1.83])
 	for (const d of [-1, 0, 1]) {
@@ -172,8 +172,9 @@ export function crow(scene) {
 			elbow.rotation.x = -p.elbow * rad
 		}
 		legs.forEach(({ foot, sleeve, s }, i) => {
-			foot.position.z = 1.7 * s * p.step
-			foot.position.y = s * p.step * .7
+			const planted = p.feet?.[i]
+			if (planted) foot.position.set(planted.x-p.x,planted.y,planted.z-p.z)
+			else foot.position.set(s*rigs.anime.stance,s*p.step*.7,1.7*s*p.step)
 			sleeve.position.y = 4.67 - p.crouch * .45
 			const from = new T.Vector3(0, 3.32, 0)
 			const to = foot.worldToLocal(sockets[i].getWorldPosition(new T.Vector3()))
@@ -181,7 +182,7 @@ export function crow(scene) {
 			link.position.lerpVectors(from, to, .5)
 			link.scale.y = from.distanceTo(to)
 			link.quaternion.setFromUnitVectors(up, to.sub(from).normalize())
-			sleeve.visible = Math.abs(p.lean) < 8 && Math.abs(p.step) < .18
+			sleeve.visible = !p.feet && Math.abs(p.lean) < 8 && Math.abs(p.step) < .18
 		})
 	}
 	return { base, renderPose, joints, tips }
