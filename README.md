@@ -36,6 +36,7 @@ Start with **Foundations** for individual motions. Choose **Robotics labs** for 
 | [Trajectory](https://andrewyu.co/robocro/#trajectory) | Quintic shoulder sweep | Peak speed, peak lag | Ideal rate cap, no torque model. [Model](src/labs/trajectory.js) |
 | [Jacobian](https://andrewyu.co/robocro/#jacobian) | Damped inverse velocity | Tip speed and joint demand | One projected beak coordinate. [Model](src/labs/jacobian.js) |
 | [Resonance](https://andrewyu.co/robocro/#resonance) | Forced spring oscillator | Dynamic gain and peak angle | Linear torsional mode. [Model](src/labs/resonance.js) |
+| [Gearing](https://andrewyu.co/robocro/#gearing) | DC motor with gearbox | Stall, speed and copper loss | Turntable with fixed resisting torque. [Model](src/labs/gearing.js) |
 
 The plots show up to six seconds of simulated time at 30 samples per second. Completed scans, routes and walks hold the last trace for inspection. The floor grid has 5 cm spacing. The scale bar follows the orthographic camera.
 

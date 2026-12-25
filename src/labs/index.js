@@ -7,5 +7,6 @@ import { gait } from './gait.js'
 import { trajectory } from './trajectory.js'
 import { jacobian } from './jacobian.js'
 import { resonance } from './resonance.js'
+import { gearing } from './gearing.js'
 
-export const labs = { servo, kalman, calibrate, contact, planner, gait, trajectory, jacobian, resonance }
+export const labs = { servo, kalman, calibrate, contact, planner, gait, trajectory, jacobian, resonance, gearing }
