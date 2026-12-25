@@ -39,6 +39,7 @@ Start with **Foundations** for individual motions. Choose **Robotics labs** for 
 | [Gearing](https://andrewyu.co/robocro/#gearing) | DC motor with gearbox | Stall, speed and copper loss | Turntable with fixed resisting torque. [Model](src/labs/gearing.js) |
 | [Grip](https://andrewyu.co/robocro/#grip) | Two-contact Coulomb friction | Slip threshold and force margin | Static pinch with vertical release. [Model](src/labs/grip.js) |
 | [Recovery](https://andrewyu.co/robocro/#recovery) | Inverted-pendulum capture point | Remaining pressure margin | Constant height, fixed feet. [Model](src/labs/recovery.js) |
+| [Stereo](https://andrewyu.co/robocro/#stereo) | Rectified pinhole stereo | Integer disparity and range interval | Known correspondence. [Model](src/labs/stereo.js) |
 
 The plots show up to six seconds of simulated time at 30 samples per second. Completed scans, routes and walks hold the last trace for inspection. The floor grid has 5 cm spacing. The scale bar follows the orthographic camera.
 
