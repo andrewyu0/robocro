@@ -14,7 +14,7 @@ ROBOCRO is a browser-based robotics simulator for exploring kinematics and feedb
 - In **Pick & place**, enable **Joints** and slow playback to 0.25×. The Natural model shows the right knee and hock angles as the beak descends. Move the peanut out of reach to see the grasp fail.
 - Drag the scene to orbit. Scroll or pinch to zoom around the cursor or touch midpoint. Shift-drag or move two fingers together to pan. With the viewport focused, use the arrow keys, +, − and Home.
 - **Reset view** restores the camera. The circular arrow resets simulated time and parameters. Choose **Wireframe** to inspect the meshes.
-- Playback loops by default. Finished trials hold their result for 1.5 simulated seconds, then repeat with your controls and camera intact. **Pause** freezes the motion and the countdown. **Play** resumes where you left off.
+- Playback loops by default. Finished trials hold their result for 1.5 simulated seconds, then repeat with your controls and camera intact. **Pause** freezes the motion and the countdown. **Play** resumes where you left off. Balance repeats its nudge, Wing servo reverses the target and Contact lifts the beak for another press. Continuous modes keep running. Manual target and leader switches still override automatic motion.
 
 ## Learning order
 

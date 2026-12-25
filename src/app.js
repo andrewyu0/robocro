@@ -27,12 +27,13 @@ function reset(mode, far = false) {
 	update(state)
 }
 function action(type) {
+	state.commandTick = state.ticks
 	if (state.lab) {
 		labs[state.mode].action(state,type)
-		play(true)
+		if (type !== 'toggle') play(true)
 	} else if (state.mode === 'pick') {
 		reset('pick', type === 'toggle' ? !state.pick.far : state.pick.far)
-		play(true)
+		if (type !== 'toggle') play(true)
 	} else if (type === 'Nudge') {
 		state.nudge = state.time
 		play(true)

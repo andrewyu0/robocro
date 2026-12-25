@@ -54,7 +54,7 @@ export const modes = {
 	},
 	balance: {
 		title: 'Balance', button: 'Nudge',
-		text: 'Lean the body. A negative margin puts the projected center of mass outside the feet. This tests static geometry only, without fall dynamics.',
+		text: 'A nudge repeats every 4 s. A negative margin puts the projected center of mass outside the feet. This static test omits falls.',
 		slider: ['lean','Body lean',-44,44,1,'°'],
 		data: s => [['Actual lean',deg(s.pose.lean)],['Center offset',cm(s.stability.x)],['Stability margin',(s.stability.margin>=0?'+':'')+cm(s.stability.margin)]],
 		plot: ['Margin','Boundary'], bounds: [-2,5]
@@ -157,6 +157,7 @@ export function panel(s, action) {
 			input.setAttribute('aria-valuetext', params[key]+unit)
 		}
 		input.oninput = () => {
+			s.commandTick = s.ticks
 			params[key] = Number(input.value)
 			m.change?.(s,key)
 			show()

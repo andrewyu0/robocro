@@ -16,6 +16,7 @@ export function initial(mode = 'look', far = false, variant = 'natural') {
 		target: { yaw: 5, pitch }, error: 0, samples: [], delay: 120,
 		pick: pickState(far, rig), path: 0, gap: rig.gap[0] + Math.floor((rig.gap[1]-rig.gap[0])/2), follow: { range: Math.hypot(leader.x-pose.x,pose.z), state: 'Approach' },
 		lean: 0, nudge: -10, stability: stability(0,rig), amplitude: 100, phase: 'Folded', history: [] }
+	if (mode === 'balance') s.commandTick = -Math.round(3 / dt)
 	if (labs[mode]) s.lab = labs[mode].init(s)
 	return s
 }
@@ -23,6 +24,7 @@ export function initial(mode = 'look', far = false, variant = 'natural') {
 // Only interactive playback repeats. Single-trial callers can inspect the end
 // state with step(). Counting simulated ticks keeps the hold tied to Pause.
 const resultTicks = Math.round(1.5 / dt)
+const commandSeconds = { balance:4, servo:6, contact:5 }
 export function playbackStep(s) {
 	const lab = labs[s.mode]
 	if (s.pick.done || lab?.complete?.(s)) {
@@ -35,6 +37,14 @@ export function playbackStep(s) {
 		}
 	}
 	s.holdTicks = 0
+	// For responses that settle, repeat the stimulus without resetting the
+	// plant or graph. A manual command starts a fresh observation interval.
+	const interval = commandSeconds[s.mode]
+	if (interval && (s.ticks - (s.commandTick ?? 0))*dt >= interval) {
+		s.commandTick = s.ticks
+		if (s.mode === 'balance') s.nudge = s.time
+		else lab.action(s,lab.button)
+	}
 	step(s)
 }
 

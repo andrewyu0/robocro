@@ -63,3 +63,32 @@ test('manual replay during the result hold gets a fresh countdown',()=>{
 	advance(s,1)
 	assert.equal(s.lab.tick,1)
 })
+
+test('settling modes repeat the input without discarding their controls or traces',()=>{
+	const servo=initial('servo'), contact=initial('contact'), balance=initial('balance')
+	advance(servo,721)
+	assert.equal(servo.lab.goal,18)
+	assert.equal(servo.history.length,180)
+	advance(servo,720)
+	assert.equal(servo.lab.goal,76)
+	advance(contact,660)
+	assert.equal(contact.lab.force,0)
+	advance(contact,160)
+	assert.ok(contact.lab.force>0)
+	advance(contact,440)
+	assert.equal(contact.lab.force,0)
+	advance(balance,240)
+	assert.ok(balance.pose.lean>42)
+	advance(balance,480)
+	assert.ok(balance.pose.lean>42)
+})
+test('continuous modes keep running and respect manual control',()=>{
+	for (const id of ['look','track','follow','wings','resonance','kalman']) {
+		const s=initial(id)
+		s.auto=false
+		advance(s,2400)
+		assert.equal(s.ticks,2400)
+		assert.equal(s.history.length,180)
+		assert.equal(s.auto,false)
+	}
+})

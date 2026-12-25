@@ -11,7 +11,7 @@ function sense({lab:l,pose,rig}) {
 export const contact = {
 	title: 'Contact', camera: [72, 12, 38, 54, 11, 0],
 	icon: '<path d="M12 2v7m-4-4 4 4 4-4M3 12h18M4 21h16m-8-9-4 2 8 2-8 2 4 3"/>',
-	text: 'Press a spring pad with the beak. Change its stiffness and compare a fixed depth with force feedback.',
+	text: 'The beak lifts every 5 s and presses again. Change its stiffness and compare a fixed depth with force feedback.',
 	button: 'Lift for 1 s', toggleParam: 'Force feedback',
 	sliders: [['stiffness','Pad stiffness',.2,3,.1,' N/cm'],['target','Requested force',.5,2,.1,' N']],
 	plot: ['Force N','Request N'], bounds: [0,2.2],

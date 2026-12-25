@@ -6,7 +6,7 @@ const inertia = .002, drag = .003, load = .025, kp = .18, ki = .25
 export const servo = {
 	title: 'Wing servo', camera: [27, 24, 42, 60, 11, 0],
 	icon: '<circle cx="12" cy="12" r="3"/><path d="M4 18a10 10 0 1 1 16 0M12 9l5-5M7 21h10"/>',
-	text: 'Reverse the angle command. Can you eliminate the steady error without making the wings oscillate?',
+	text: 'The command reverses every 6 s. Can you eliminate the steady error without making the wings oscillate?',
 	button: 'Reverse', toggleParam: 'Integral feedback',
 	sliders: [
 		['damping','Derivative gain',0,50,1,' mN·m·s/rad'],
