@@ -74,6 +74,7 @@ The simulator has 24 capabilities. **Foundations** has six original behaviors. *
 | [Replan](https://andrewyu.co/robocro/#replan) | Online route repair | Detection lead and remaining moves | Deterministic gate closure. [Model](src/labs/replan.js) |
 | [Particles](https://andrewyu.co/robocro/#particles) | Monte Carlo localization | Posterior position error and effective sample size | Known heading and map. [Model](src/labs/particles.js) |
 | [Scan fit](https://andrewyu.co/robocro/#scanfit) | Iterative closest point | Residual versus pose error | Rigid 2D scan without outlier rejection. [Model](src/labs/scanfit.js) |
+| [Closure](https://andrewyu.co/robocro/#closure) | Loop-closure least squares | Endpoint and trajectory error | Fixed headings and translation-only drift. [Model](src/labs/closure.js) |
 
 The plots show up to six seconds of simulated time at 30 samples per second. Pause at the end of a trial to inspect the last trace before it clears. The floor grid has 5 cm spacing. The scale bar follows the orthographic camera.
 
