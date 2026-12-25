@@ -214,9 +214,9 @@ aside:has(#guide:not([hidden])) .data-heading { padding-top: 13px }
 .sources a { gap: 4px; font-weight: 550 }
 .sources svg { width: 14px; height: 14px }
 @media (max-width: 860px) and (min-height: 640px) {
-	html:has(#experiments[aria-pressed=true]) { scroll-padding-top: min(44svh, 432px) }
-	#lab:has(#experiments[aria-pressed=true]) { overflow: clip }
-	#lab:has(#experiments[aria-pressed=true]) .stage:not(.expanded *) {
+	html { scroll-padding-top: min(44svh, 432px) }
+	#lab { overflow: clip }
+	#lab .stage:not(.expanded *) {
 		position: sticky; z-index: 2; top: 0; height: min(42svh, 420px); border-bottom: 1px solid var(--rule)
 	}
 }
@@ -225,8 +225,17 @@ aside:has(#guide:not([hidden])) .data-heading { padding-top: 13px }
 #topics button { flex: 1; font-size: 12.5px; padding: 8px 0; border-radius: 0; color: var(--muted); border-bottom: 2px solid transparent }
 #topics button[aria-pressed=true] { color: var(--ink); border-color: var(--accent); font-weight: 600 }
 @media (min-width:861px) {
-	#lab:has(#topics:not([hidden])) { overflow: clip; background: #f6f6f4 }
+	#lab { overflow: clip; background: #f6f6f4 }
 	aside { background: white }
-	#lab:has(#topics:not([hidden])) .stage:not(.expanded *) { position: sticky; top: 0; height: min(100%,95svh); align-self: start }
+	#lab .stage:not(.expanded *) { position: sticky; top: 0; height: min(100%,95svh); align-self: start }
 	#topics:not([hidden]) + #modes button { padding: 0 9px; gap: 7px; font-size: 13px; height: 38px }
+}
+
+@media (min-width:861px) {
+	#topics[hidden] + #modes { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px }
+	#topics[hidden] + #modes button { flex-direction: column; justify-content: center; height: 51px; font-size: 12px; padding: 0; gap: 4px }
+	#topics[hidden] + #modes svg { width: 17px; height: 17px }
+}
+@media (max-width:365px) {
+	#topics button { font-size: 11.5px }
 }

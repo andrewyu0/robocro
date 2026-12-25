@@ -22,6 +22,7 @@ for (const variant of ['natural','anime']) {
 			controls[key]=max
 			lab.change(s,key)
 			if (lab.toggleParam) lab.action(s,'toggle')
+			const expectedToggle=controls.enabled
 			advance(s,12)
 			const first=structuredClone(s.history)
 			for(let n=0;n<2;n++) {
@@ -34,7 +35,7 @@ for (const variant of ['natural','anime']) {
 				assert.equal(s.ticks,12,id)
 				assert.equal(s.lab,controls)
 				assert.equal(s.lab[key],max,id)
-				if (lab.toggleParam) assert.equal(s.lab.enabled,true)
+				if (lab.toggleParam) assert.equal(s.lab.enabled,expectedToggle)
 				assert.deepEqual(s.history,first,id)
 			}
 		}

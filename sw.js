@@ -7,7 +7,8 @@ const files = [
 		'software', 'ui', 'labs/index', 'labs/sensor', 'labs/servo', 'labs/kalman',
 		'labs/calibrate', 'labs/contact', 'labs/planner', 'labs/gait',
 		'labs/trial', 'labs/trajectory', 'labs/jacobian', 'labs/resonance', 'labs/gearing', 'labs/grip', 'labs/recovery',
-		'labs/stereo', 'labs/imu', 'labs/odometry', 'labs/localize', 'labs/mapping', 'labs/pursuit'].map(name => './src/' + name + '.js')
+		'labs/stereo', 'labs/imu', 'labs/odometry', 'labs/localize', 'labs/mapping', 'labs/pursuit',
+		'labs/frames'].map(name => './src/' + name + '.js')
 ].map(path => new URL(path, self.registration.scope).href)
 
 self.addEventListener('install', event => {

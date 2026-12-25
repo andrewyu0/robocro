@@ -18,7 +18,7 @@ async function run(browser, mobile) {
 	await page.goto(url+'#servo')
 	await page.waitForSelector('#robot[data-view]')
 	assert.equal(await page.getAttribute('#servo','aria-pressed'),'true')
-	assert.equal(await page.locator('#modes button').count(),24)
+	assert.equal(await page.locator('#topics button[aria-pressed=true]').innerText(),'Core')
 	await hit('#foundations')
 	assert.equal(await page.getAttribute('#look','aria-pressed'),'true')
 	await hit('#experiments')

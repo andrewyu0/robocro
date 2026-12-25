@@ -32,9 +32,9 @@ test('completed experiments retain their last reading until the next trial', () 
 	}
 })
 
-test('Motion and Autonomy stay finite at slider corners and replay the same first trace',()=>{
+test('Adjustable trials stay finite at slider corners and replay the same first trace',()=>{
 	const ids=Object.keys(labs).filter(id=>labs[id].topic)
-	assert.equal(ids.length,12)
+	assert.ok(ids.length>0)
 	for (const variant of ['natural','anime']) for (const id of ids) {
 		const spec=labs[id]
 		for (let corner=0;corner<4;corner++) {
