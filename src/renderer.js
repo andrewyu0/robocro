@@ -116,7 +116,10 @@ export function viewport(moveTarget) {
 		if (!models.has(variant)) {
 			const make = variant === 'anime' ? anime : crow
 			const root = group(scene)
-			models.set(variant, { root, bird: make(root), friend: make(root), ...tabletop(root,rigs[variant].tray) })
+			const table = tabletop(root,rigs[variant].tray)
+			const payload = table.nut.clone()
+			root.add(payload)
+			models.set(variant, { root, bird: make(root), friend: make(root), payload, ...table })
 		}
 		for (const [key,model] of models) model.root.visible = key === variant
 		return models.get(variant)
@@ -235,7 +238,7 @@ export function viewport(moveTarget) {
 	}
 	function draw(s, joints, wireframe) {
 		if (!w || !h) return
-		const { bird, friend, props, stand, nut } = modelFor(s.variant)
+		const { bird, friend, payload, props, stand, nut } = modelFor(s.variant)
 		const { tray } = s.rig
 		if (wireframe !== wires || canvas.dataset.variant !== s.variant) {
 			canvas.dataset.variant = s.variant
@@ -253,6 +256,12 @@ export function viewport(moveTarget) {
 		} else if (hinges.textContent) hinges.textContent = ''
 		friend.base.visible = s.mode === 'follow'
 		props.visible = s.mode === 'pick'
+		payload.visible = s.mode === 'grip'
+		if (payload.visible) {
+			const { x,y,z } = s.lab.object
+			payload.position.set(x,y,z)
+			shade(x,z,2.4,1.6,.26)
+		}
 		target = null
 		if (s.mode === 'look' || s.mode === 'track') gazeGuide(s,bird)
 		else delete canvas.dataset.target
