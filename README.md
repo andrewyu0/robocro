@@ -31,11 +31,28 @@ Work down the middle column for a first pass through the original twelve. On a s
 | Can the body stay upright? | [Balance](https://andrewyu.co/robocro/#balance) then [Gait](https://andrewyu.co/robocro/#gait). Mark the instant that lifting a foot removes support. | [Recovery](https://andrewyu.co/robocro/#recovery). Show how a push can require a corrective step even with the body above the feet. |
 | Can the robot get there? | [Follow](https://andrewyu.co/robocro/#follow) then [A* path](https://andrewyu.co/robocro/#planner). Distinguish a local spacing rule from search over an entire map. | [Odometry](https://andrewyu.co/robocro/#odometry) → [Localize](https://andrewyu.co/robocro/#localize) → [Mapping](https://andrewyu.co/robocro/#mapping) → [Pursuit](https://andrewyu.co/robocro/#pursuit). Diagnose motion drift, ambiguity, unknown space and missed turns separately. |
 
+### Six more Foundations to test your intuition
+
+- [Frames](https://andrewyu.co/robocro/#frames) → [Reach](https://andrewyu.co/robocro/#reach) — Hold the target fixed as the crow turns. Then move the target rail from 65% to 115% of reach. Separate a coordinate error from a physical limit.
+- [Backlash](https://andrewyu.co/robocro/#backlash) → [Sampling](https://andrewyu.co/robocro/#sampling) — Try ±5° motor travel with 12° of play. Then observe a 3 Hz target at 3 frames per second. Explain why the output looks stationary in each case.
+- [Range](https://andrewyu.co/robocro/#rangefinder) → [Braking](https://andrewyu.co/robocro/#braking) — Remove the post and predict the range to a wall 30 cm away at 45°. Then calculate how much of a 35 cm stopping zone is lost to 250 ms of delay.
+
+### Go deeper on Mapping
+
+Start with [Mapping](https://andrewyu.co/robocro/#mapping) under **Autonomy**. Turn on the true walls and find a gray cell behind one. What would the crow have to do to measure it?
+
+1. [Frontier](https://andrewyu.co/robocro/#frontier) — Give the crow 24 moves. Compare how much it discovers with scan radii of 2 and 8 cells.
+2. [Costmap](https://andrewyu.co/robocro/#costmap) — Compare a wall penalty of 0 with 15. Then require two empty layers around the crow. Can it still find any route?
+3. [Replan](https://andrewyu.co/robocro/#replan) — Set detection range to 3 cells. Change processing lag from 2 moves to 3 and watch when the route changes.
+4. [Particles](https://andrewyu.co/robocro/#particles) — Start with a range of one cell. Increase it until the walls distinguish competing positions. Watch the estimated position and the effective sample size together.
+5. [Scan fit](https://andrewyu.co/robocro/#scanfit) — At zero rotation, compare offsets of 0.5 and 6 cells. Test whether a low scan residual guarantees a good pose by turning on known matches.
+6. [Closure](https://andrewyu.co/robocro/#closure) — Compare a perfect return match with a −6 cell error. Check the error along the whole route after the endpoint snaps into place.
+
 These are independent experiments. A map, route or state estimate from one lab does not automatically feed another.
 
 ## Capabilities
 
-The simulator has 24 capabilities. **Foundations** has six original behaviors. **Robotics labs** has three groups of six experiments each, organized under **Core**, **Motion** and **Autonomy**. Each lab has a guide with two settings to compare and a model you can inspect. Copy its URL to reopen the lab at its defaults.
+The simulator has **36 capabilities**. **Foundations** shows all 12 together. **Robotics labs** has 24 experiments in four groups of six, **Core**, **Motion**, **Autonomy** and **Maps**. The counter shows the selection within the active tab. Each lab has a guide with two settings to compare and a model you can inspect. Copy its URL to reopen the lab at its defaults.
 
 | Behavior | Algorithm or mechanism | Measured state | Limitations |
 |---|---|---|---|
@@ -45,6 +62,12 @@ The simulator has 24 capabilities. **Foundations** has six original behaviors. *
 | Follow | Local range feedback with approach, hold and back-up states | Base-to-base spacing, requested spacing, active state | Scripted leader and steps. Instant heading updates, no obstacle avoidance. |
 | Balance | Project a three-mass estimate onto a six-point support polygon | Lean, lateral offset and signed distance to the boundary | Static geometry. Nudge prescribes a lean, without momentum, falls or recovery. |
 | Wings | Scripted five-second extension, hold, retraction and rest | Mirrored shoulder angles, elbow flexion and phase | Joint kinematics only. No aerodynamic forces or lift. |
+| [Frames](https://andrewyu.co/robocro/#frames) | World-to-body transform | Pointing error | Ideal yaw with hard stops. [Model](src/labs/frames.js) |
+| [Reach](https://andrewyu.co/robocro/#reach) | Workspace sweep | Cartesian residual and reachable rail | Analytic downward IK branch. [Model](src/labs/reach.js) |
+| [Backlash](https://andrewyu.co/robocro/#backlash) | Gear play under reversal | Lost angle and output range | Ideal backlash, no friction. [Model](src/labs/backlash.js) |
+| [Sampling](https://andrewyu.co/robocro/#sampling) | Sampled rotating target | Signed alias frequency and lag | Instantaneous snapshots. [Model](src/labs/sampling.js) |
+| [Range](https://andrewyu.co/robocro/#rangefinder) | Ray intersection and first return | Slant range versus perpendicular distance | Ideal line sensor. [Model](src/labs/rangefinder.js) |
+| [Braking](https://andrewyu.co/robocro/#braking) | Latency and finite braking | Stopping margin | Constant deceleration on level ground. [Model](src/labs/braking.js) |
 | [Wing servo](https://andrewyu.co/robocro/#servo) | Torque-limited PID, derivative on velocity and conditional integration | Angle, error, peak overshoot, torque | Identical rotary loads on both wings. [Model](src/labs/servo.js) |
 | [Kalman](https://andrewyu.co/robocro/#kalman) | Two-state constant-rate filter with 10 Hz Gaussian measurements and dropout | Angular estimate, ±2σ and matched RMS errors | Scripted sinusoidal truth, ideal neck within its limits. [Model](src/labs/kalman.js) |
 | [Calibrate](https://andrewyu.co/robocro/#calibrate) | Least-squares pinhole fit from 41 yaw observations | Focal length, center, residual and held-out error | Known bearings, one axis, no distortion. [Model](src/labs/calibrate.js) |
@@ -63,12 +86,6 @@ The simulator has 24 capabilities. **Foundations** has six original behaviors. *
 | [Localize](https://andrewyu.co/robocro/#localize) | Discrete Bayesian filter | Entropy and probability of true pose | Circular map with repeated landmarks. [Model](src/labs/localize.js) |
 | [Mapping](https://andrewyu.co/robocro/#mapping) | Ray-based occupancy grid | Coverage and false occupancy | Static map, known sensor pose. [Model](src/labs/mapping.js) |
 | [Pursuit](https://andrewyu.co/robocro/#pursuit) | Pure pursuit on a sampled S-curve | Cross-track error and turn limits | Kinematic unicycle base. [Model](src/labs/pursuit.js) |
-| [Frames](https://andrewyu.co/robocro/#frames) | World-to-body transform | Pointing error | Ideal yaw with hard stops. [Model](src/labs/frames.js) |
-| [Reach](https://andrewyu.co/robocro/#reach) | Workspace sweep | Cartesian residual and reachable rail | Analytic downward IK branch. [Model](src/labs/reach.js) |
-| [Backlash](https://andrewyu.co/robocro/#backlash) | Gear play under reversal | Lost angle and output range | Ideal backlash, no friction. [Model](src/labs/backlash.js) |
-| [Sampling](https://andrewyu.co/robocro/#sampling) | Sampled rotating target | Signed alias frequency and lag | Instantaneous snapshots. [Model](src/labs/sampling.js) |
-| [Range](https://andrewyu.co/robocro/#rangefinder) | Ray intersection and first return | Slant range versus perpendicular distance | Ideal line sensor. [Model](src/labs/rangefinder.js) |
-| [Braking](https://andrewyu.co/robocro/#braking) | Latency and finite braking | Stopping margin | Constant deceleration on level ground. [Model](src/labs/braking.js) |
 | [Frontier](https://andrewyu.co/robocro/#frontier) | Frontier exploration | Coverage per move | Known pose and perfect range hits. [Model](src/labs/frontier.js) |
 | [Costmap](https://andrewyu.co/robocro/#costmap) | Weighted grid search | Route length and bottleneck | Conservative square clearance. [Model](src/labs/costmap.js) |
 | [Replan](https://andrewyu.co/robocro/#replan) | Online route repair | Detection lead and remaining moves | Deterministic gate closure. [Model](src/labs/replan.js) |
@@ -76,7 +93,7 @@ The simulator has 24 capabilities. **Foundations** has six original behaviors. *
 | [Scan fit](https://andrewyu.co/robocro/#scanfit) | Iterative closest point | Residual versus pose error | Rigid 2D scan without outlier rejection. [Model](src/labs/scanfit.js) |
 | [Closure](https://andrewyu.co/robocro/#closure) | Loop-closure least squares | Endpoint and trajectory error | Fixed headings and translation-only drift. [Model](src/labs/closure.js) |
 
-The plots show up to six seconds of simulated time at 30 samples per second. Pause at the end of a trial to inspect the last trace before it clears. The floor grid has 5 cm spacing. The scale bar follows the orthographic camera.
+The plots show up to six seconds of simulated time at 30 samples per second. Pause at the end of a trial to inspect the last trace before it clears. The background floor grid has 5 cm spacing. The overlaid cells measure 4 cm in Mapping and 6 cm in Maps. The scale bar follows the orthographic camera.
 
 ## Run a controlled comparison
 
@@ -129,12 +146,14 @@ npm install --no-save --package-lock=false playwright@1.62.1
 npm run check:browser
 npm run check:labs
 npm run check:topics
+npm run check:loops
 npm run check:browser -- https://andrewyu.co/robocro/
 npm run check:labs -- https://andrewyu.co/robocro/
 npm run check:topics -- https://andrewyu.co/robocro/
+npm run check:loops -- https://andrewyu.co/robocro/
 ```
 
-The browser suite drives both models, desktop and emulated touch controls, mobile layout, subpath loading, software fallback and offline reload. The lab suite exercises each failure, recovery, guide and direct link. The Node suite checks the numerical models, limits, IK, jaw transforms, contact eligibility, release, leg lengths, tracking, spacing, stability, wing bounds and reset reproducibility.
+The browser suite drives both models, desktop and emulated touch controls, mobile layout, subpath loading, software fallback and offline reload. The lab checks exercise failure, recovery, guides and direct links. The loop check pauses Mapping at its last sample, resumes at 4×, checks retained settings and exercises the expanded Foundations grid and Maps controls. The Node suite checks the numerical models, limits, IK, jaw transforms, contact eligibility, release, leg lengths, tracking, spacing, stability, wing bounds and reset reproducibility.
 
 ## Source map
 

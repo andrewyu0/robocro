@@ -30,7 +30,8 @@ async function exercise(browser, mobile) {
 			await params.last().press('End')
 			if (await page.locator('#toggle').count()) await hit('#toggle')
 			await hit('#action button')
-			await page.waitForFunction(()=>document.querySelector('time').textContent>='00:00.6')
+			// Short trials now hold the clock at the last sample (0.46 s for Trajectory).
+			await page.waitForFunction(()=>document.querySelector('time').textContent>='00:00.3')
 			assert.doesNotMatch(await page.innerText('#readings'),/NaN|Infinity|undefined/)
 			await hit('#guide summary')
 			assert.ok(await page.isVisible('#guide code'))

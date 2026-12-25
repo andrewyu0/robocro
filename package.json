@@ -8,6 +8,7 @@
     "serve": "python3 -m http.server 8000 --bind 127.0.0.1",
     "check:browser": "node checks/browser.cjs",
     "check:labs": "node checks/labs.cjs",
-    "check:topics": "node checks/topics.cjs"
+    "check:topics": "node checks/topics.cjs",
+    "check:loops": "node checks/loops.cjs"
   }
 }
