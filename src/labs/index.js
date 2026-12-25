@@ -5,5 +5,6 @@ import { contact } from './contact.js'
 import { planner } from './planner.js'
 import { gait } from './gait.js'
 import { trajectory } from './trajectory.js'
+import { jacobian } from './jacobian.js'
 
-export const labs = { servo, kalman, calibrate, contact, planner, gait, trajectory }
+export const labs = { servo, kalman, calibrate, contact, planner, gait, trajectory, jacobian }

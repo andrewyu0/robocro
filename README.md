@@ -34,6 +34,7 @@ Start with **Foundations** for individual motions. Choose **Robotics labs** for 
 | [A* path](https://andrewyu.co/robocro/#planner) | Eight-neighbor A* with swept-disc edge tests | Search expansions, path length, clearance | Bounded grid for a circular base, no turn costs. [Model](src/labs/planner.js) |
 | [Gait](https://andrewyu.co/robocro/#gait) | World-locked stance, smooth swing, convex hull of active contacts | Support phase, current and worst static margin | Six prescribed steps, no dynamic fall model. [Model](src/labs/gait.js) |
 | [Trajectory](https://andrewyu.co/robocro/#trajectory) | Quintic shoulder sweep | Peak speed, peak lag | Ideal rate cap, no torque model. [Model](src/labs/trajectory.js) |
+| [Jacobian](https://andrewyu.co/robocro/#jacobian) | Damped inverse velocity | Tip speed and joint demand | One projected beak coordinate. [Model](src/labs/jacobian.js) |
 
 The plots show up to six seconds of simulated time at 30 samples per second. Completed scans, routes and walks hold the last trace for inspection. The floor grid has 5 cm spacing. The scale bar follows the orthographic camera.
 
