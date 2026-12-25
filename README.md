@@ -67,6 +67,7 @@ The simulator has 24 capabilities. **Foundations** has six original behaviors. *
 | [Reach](https://andrewyu.co/robocro/#reach) | Workspace sweep | Cartesian residual and reachable rail | Analytic downward IK branch. [Model](src/labs/reach.js) |
 | [Backlash](https://andrewyu.co/robocro/#backlash) | Gear play under reversal | Lost angle and output range | Ideal backlash, no friction. [Model](src/labs/backlash.js) |
 | [Sampling](https://andrewyu.co/robocro/#sampling) | Sampled rotating target | Signed alias frequency and lag | Instantaneous snapshots. [Model](src/labs/sampling.js) |
+| [Range](https://andrewyu.co/robocro/#rangefinder) | Ray intersection and first return | Slant range versus perpendicular distance | Ideal line sensor. [Model](src/labs/rangefinder.js) |
 
 The plots show up to six seconds of simulated time at 30 samples per second. Pause at the end of a trial to inspect the last trace before it clears. The floor grid has 5 cm spacing. The scale bar follows the orthographic camera.
 
