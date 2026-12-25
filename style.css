@@ -200,7 +200,7 @@ footer a { white-space: nowrap; gap: 4px }
 .banks { display: flex; gap: 3px; margin-top: 11px; border-radius: 8px; padding: 3px; background: #eeefed }
 .banks button { flex: 1; color: #575a5d; padding: 6px; font-size: 13px; border-radius: 6px }
 .banks [aria-pressed=true] { background: white; color: var(--ink); font-weight: 600; box-shadow: 0 1px 4px #0002 }
-.banks + #modes { margin-top: 10px; padding-bottom: 15px }
+#topics + #modes { margin-top: 10px; padding-bottom: 15px }
 #parameter > * + label { margin-top: 7px }
 #guide { margin-top: 10px; font-size: 13px }
 #guide summary { cursor: pointer; font-weight: 550; padding: 4px 0 }
@@ -223,4 +223,13 @@ aside:has(#guide:not([hidden])) .data-heading { padding-top: 13px }
 	#lab:has(#experiments[aria-pressed=true]) .stage:not(.expanded *) {
 		position: sticky; z-index: 2; top: 0; height: min(42svh, 420px); border-bottom: 1px solid var(--rule)
 	}
+}
+
+#topics { display: flex; gap: 4px; margin: 6px 0 0; border-bottom: 1px solid var(--rule) }
+#topics button { flex: 1; font-size: 12.5px; padding: 8px 0; border-radius: 0; color: var(--muted); border-bottom: 2px solid transparent }
+#topics button[aria-pressed=true] { color: var(--ink); border-color: var(--accent); font-weight: 600 }
+@media (min-width:861px) {
+	#lab:has(#topics:not([hidden])) { overflow: clip }
+	#lab:has(#topics:not([hidden])) .stage:not(.expanded *) { position: sticky; top: 0; height: min(95svh,796px) }
+	#topics:not([hidden]) + #modes button { padding: 0 9px; gap: 7px; font-size: 13px; height: 38px }
 }

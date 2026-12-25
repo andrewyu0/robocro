@@ -69,7 +69,18 @@ export const modes = {
 	...labs
 }
 const lastChoice = { foundations: 'look', experiments: Object.keys(labs)[0] }
+const topics = new Map()
+const topicOf = key => labs[key]?.topic ?? 'Core'
 export function setup(select) {
+	for (const key of Object.keys(labs)) {
+		const topic = topicOf(key)
+		if (topics.has(topic)) continue
+		topics.set(topic,key)
+		const b = document.createElement('button')
+		b.textContent = topic
+		b.onclick = () => { if (b.getAttribute('aria-pressed') !== 'true') select(topics.get(topic)) }
+		el('topics').append(b)
+	}
 	for (const bank of Object.keys(lastChoice)) {
 		el(bank).onclick = () => {
 			if (el(bank).getAttribute('aria-pressed') !== 'true') select(lastChoice[bank])
@@ -89,9 +100,15 @@ export function panel(s, action) {
 	const m = modes[s.mode], keys = Object.keys(modes)
 	const bank = s.lab ? 'experiments' : 'foundations'
 	lastChoice[bank] = s.mode
+	el('topics').hidden = !s.lab
+	if (s.lab) {
+		const topic = topicOf(s.mode)
+		topics.set(topic,s.mode)
+		for (const b of el('topics').children) b.setAttribute('aria-pressed',b.textContent === topic)
+	}
 	for (const id of Object.keys(lastChoice)) el(id).setAttribute('aria-pressed',id === bank)
 	for (const k of keys) {
-		el(k).hidden = Boolean(labs[k]) !== Boolean(s.lab)
+		el(k).hidden = Boolean(labs[k]) !== Boolean(s.lab) || topicOf(k) !== topicOf(s.mode)
 		el(k).setAttribute('aria-pressed',s.mode === k)
 	}
 	el('counter').textContent = String(keys.indexOf(s.mode)+1).padStart(2,'0')+' / '+keys.length

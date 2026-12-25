@@ -1,11 +1,12 @@
 // Cache only this simulator's runtime files, within this installation's scope.
 const prefix = 'robocro-' + self.registration.scope + '-'
-const version = prefix + 'v2'
+const version = prefix + 'v3'
 const files = [
 	'./', './index.html', './mark.svg', './style.css', './vendor/three-0.169.0.module.min.js',
 	...['anime', 'app', 'geometry', 'camera', 'controllers', 'kinematics', 'model', 'renderer', 'simulation',
 		'software', 'ui', 'labs/index', 'labs/sensor', 'labs/servo', 'labs/kalman',
-		'labs/calibrate', 'labs/contact', 'labs/planner', 'labs/gait'].map(name => './src/' + name + '.js')
+		'labs/calibrate', 'labs/contact', 'labs/planner', 'labs/gait',
+		'labs/trial', 'labs/trajectory'].map(name => './src/' + name + '.js')
 ].map(path => new URL(path, self.registration.scope).href)
 
 self.addEventListener('install', event => {
