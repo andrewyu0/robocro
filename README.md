@@ -44,6 +44,7 @@ Start with **Foundations** for individual motions. Choose **Robotics labs** for 
 | [Odometry](https://andrewyu.co/robocro/#odometry) | Differential-drive dead reckoning | Position and heading drift | Nominal wheel calibration, no slip. [Model](src/labs/odometry.js) |
 | [Localize](https://andrewyu.co/robocro/#localize) | Discrete Bayesian filter | Entropy and probability of true pose | Circular map with repeated landmarks. [Model](src/labs/localize.js) |
 | [Mapping](https://andrewyu.co/robocro/#mapping) | Ray-based occupancy grid | Coverage and false occupancy | Static map, known sensor pose. [Model](src/labs/mapping.js) |
+| [Pursuit](https://andrewyu.co/robocro/#pursuit) | Pure pursuit on a sampled S-curve | Cross-track error and turn limits | Kinematic unicycle base. [Model](src/labs/pursuit.js) |
 
 The plots show up to six seconds of simulated time at 30 samples per second. Completed scans, routes and walks hold the last trace for inspection. The floor grid has 5 cm spacing. The scale bar follows the orthographic camera.
 
