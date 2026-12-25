@@ -42,6 +42,7 @@ Start with **Foundations** for individual motions. Choose **Robotics labs** for 
 | [Stereo](https://andrewyu.co/robocro/#stereo) | Rectified pinhole stereo | Integer disparity and range interval | Known correspondence. [Model](src/labs/stereo.js) |
 | [IMU](https://andrewyu.co/robocro/#imu) | Complementary tilt filter | Drift and head leveling | One axis with scripted disturbances. [Model](src/labs/imu.js) |
 | [Odometry](https://andrewyu.co/robocro/#odometry) | Differential-drive dead reckoning | Position and heading drift | Nominal wheel calibration, no slip. [Model](src/labs/odometry.js) |
+| [Localize](https://andrewyu.co/robocro/#localize) | Discrete Bayesian filter | Entropy and probability of true pose | Circular map with repeated landmarks. [Model](src/labs/localize.js) |
 
 The plots show up to six seconds of simulated time at 30 samples per second. Completed scans, routes and walks hold the last trace for inspection. The floor grid has 5 cm spacing. The scale bar follows the orthographic camera.
 
