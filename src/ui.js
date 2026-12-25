@@ -170,6 +170,7 @@ function plot(s,m) {
 		ctx.lineWidth = j ? 1.6 : 2
 		ctx.setLineDash(j ? [4,3] : [])
 		s.history.forEach((v,i) => {
+			if (v[j] == null) return
 			const x = (i+180-s.history.length)/179 * (w-4)+2, y = 4+(h-8)*(max-v[j])/(max-min)
 			ctx.lineTo(x,y)
 		})
