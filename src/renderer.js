@@ -1,3 +1,4 @@
+import { labs } from './labs/index.js'
 import * as T from '../vendor/three-0.169.0.module.min.js'
 import { crow } from './model.js'
 import { crow as anime, accent } from './anime.js'
@@ -99,6 +100,7 @@ export function viewport(moveTarget) {
 		moveTarget(dx,dy)
 	})
 	const { project, camera } = view
+	const drawing = { fg, bg, path, dot, orange, at: (x,y,z) => project(vec(x,y,z)) }
 	function resize() {
 		w = canvas.clientWidth
 		h = canvas.clientHeight
@@ -238,6 +240,7 @@ export function viewport(moveTarget) {
 			shade(tray.x,tray.z,6,6,.38)
 		}
 		if (s.mode === 'balance') balanceGuide(s)
+		if (s.lab) labs[s.mode].draw?.(s,drawing)
 		output.render(scene,camera)
 		guides()
 		canvas.dataset.view = [...camera.position.toArray(),view.scale].map(x=>x.toFixed(4)).join(',')

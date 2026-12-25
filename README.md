@@ -28,6 +28,7 @@ Start with **Foundations** for individual motions. Choose **Robotics labs** for 
 | Balance | Project a three-mass estimate onto a six-point support polygon | Lean, lateral offset and signed distance to the boundary | Static geometry. Nudge prescribes a lean, without momentum, falls or recovery. |
 | Wings | Scripted five-second extension, hold, retraction and rest | Mirrored shoulder angles, elbow flexion and phase | Joint kinematics only. No aerodynamic forces or lift. |
 | [Wing servo](https://andrewyu.co/robocro/#servo) | Torque-limited PID, derivative on velocity and conditional integration | Angle, error, peak overshoot, torque | Identical rotary loads on both wings. [Model](src/labs/servo.js) |
+| [Kalman](https://andrewyu.co/robocro/#kalman) | Two-state constant-rate filter with 10 Hz Gaussian measurements and dropout | Angular estimate, ±2σ and matched RMS errors | Scripted sinusoidal truth, ideal neck within its limits. [Model](src/labs/kalman.js) |
 
 The plots show the most recent six seconds of simulation at 30 samples per second. The floor grid has 5 cm spacing. The scale bar follows the orthographic camera.
 
