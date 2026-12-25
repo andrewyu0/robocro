@@ -6,9 +6,10 @@ const files = [
 	...['anime', 'app', 'geometry', 'camera', 'controllers', 'kinematics', 'model', 'renderer', 'simulation',
 		'software', 'ui', 'labs/index', 'labs/sensor', 'labs/servo', 'labs/kalman',
 		'labs/calibrate', 'labs/contact', 'labs/planner', 'labs/gait',
-		'labs/trial', 'labs/trajectory', 'labs/jacobian', 'labs/resonance', 'labs/gearing', 'labs/grip', 'labs/recovery',
+		'labs/trial', 'labs/grid', 'labs/trajectory', 'labs/jacobian', 'labs/resonance', 'labs/gearing', 'labs/grip', 'labs/recovery',
 		'labs/stereo', 'labs/imu', 'labs/odometry', 'labs/localize', 'labs/mapping', 'labs/pursuit',
-		'labs/frames', 'labs/reach', 'labs/backlash', 'labs/sampling', 'labs/rangefinder', 'labs/braking'].map(name => './src/' + name + '.js')
+		'labs/frames', 'labs/reach', 'labs/backlash', 'labs/sampling', 'labs/rangefinder', 'labs/braking',
+		'labs/frontier'].map(name => './src/' + name + '.js')
 ].map(path => new URL(path, self.registration.scope).href)
 
 self.addEventListener('install', event => {

@@ -69,6 +69,7 @@ The simulator has 24 capabilities. **Foundations** has six original behaviors. *
 | [Sampling](https://andrewyu.co/robocro/#sampling) | Sampled rotating target | Signed alias frequency and lag | Instantaneous snapshots. [Model](src/labs/sampling.js) |
 | [Range](https://andrewyu.co/robocro/#rangefinder) | Ray intersection and first return | Slant range versus perpendicular distance | Ideal line sensor. [Model](src/labs/rangefinder.js) |
 | [Braking](https://andrewyu.co/robocro/#braking) | Latency and finite braking | Stopping margin | Constant deceleration on level ground. [Model](src/labs/braking.js) |
+| [Frontier](https://andrewyu.co/robocro/#frontier) | Frontier exploration | Coverage per move | Known pose and perfect range hits. [Model](src/labs/frontier.js) |
 
 The plots show up to six seconds of simulated time at 30 samples per second. Pause at the end of a trial to inspect the last trace before it clears. The floor grid has 5 cm spacing. The scale bar follows the orthographic camera.
 

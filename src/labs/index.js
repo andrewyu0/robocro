@@ -22,10 +22,12 @@ import { backlash } from './backlash.js'
 import { sampling } from './sampling.js'
 import { rangefinder } from './rangefinder.js'
 import { braking } from './braking.js'
+import { frontier } from './frontier.js'
 
 export const labs = {
 	servo, kalman, calibrate, contact, planner, gait,
 	trajectory, jacobian, resonance, gearing, grip, recovery,
 	stereo, imu, odometry, localize, mapping, pursuit,
-	frames, reach, backlash, sampling, rangefinder, braking
+	frames, reach, backlash, sampling, rangefinder, braking,
+	frontier
 }
