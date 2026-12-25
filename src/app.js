@@ -1,5 +1,5 @@
 import { labs } from './labs/index.js'
-import { initial, step } from './simulation.js'
+import { initial, playbackStep } from './simulation.js'
 import { dt } from './controllers.js'
 import { clamp } from './kinematics.js'
 import { viewport } from './renderer.js'
@@ -96,7 +96,7 @@ function frame(now) {
 	if (running && last !== undefined) {
 		accumulator += Math.min(.1,(now-last)/1000) * Number(el('speed').value)
 		while (accumulator >= dt) {
-			step(state)
+			playbackStep(state)
 			accumulator -= dt
 		}
 	}

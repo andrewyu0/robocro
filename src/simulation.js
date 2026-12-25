@@ -12,12 +12,30 @@ export function initial(mode = 'look', far = false, variant = 'natural') {
 		pose.heading = 44
 		leader.x = rig.pathRadius
 	}
-	const s = { mode, rig, variant, pose, leader, ticks: 0, time: 0, auto: true,
+	const s = { mode, rig, variant, pose, leader, ticks: 0, time: 0, holdTicks: 0, auto: true,
 		target: { yaw: 5, pitch }, error: 0, samples: [], delay: 120,
 		pick: pickState(far, rig), path: 0, gap: rig.gap[0] + Math.floor((rig.gap[1]-rig.gap[0])/2), follow: { range: Math.hypot(leader.x-pose.x,pose.z), state: 'Approach' },
 		lean: 0, nudge: -10, stability: stability(0,rig), amplitude: 100, phase: 'Folded', history: [] }
 	if (labs[mode]) s.lab = labs[mode].init(s)
 	return s
+}
+
+// Only interactive playback repeats. Single-trial callers can inspect the end
+// state with step(). Counting simulated ticks keeps the hold tied to Pause.
+const resultTicks = Math.round(1.5 / dt)
+export function playbackStep(s) {
+	const lab = labs[s.mode]
+	if (s.pick.done || lab?.complete?.(s)) {
+		if (++s.holdTicks <= resultTicks) return
+		if (s.mode === 'pick') Object.assign(s,initial('pick',s.pick.far,s.variant))
+		else {
+			// Use the lab's own replay so the controls keep their bound object.
+			lab.action(s,'Replay')
+			s.ticks = s.time = 0
+		}
+	}
+	s.holdTicks = 0
+	step(s)
 }
 
 export function step(s) {

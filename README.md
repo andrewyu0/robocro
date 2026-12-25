@@ -14,6 +14,7 @@ ROBOCRO is a browser-based robotics simulator for exploring kinematics and feedb
 - In **Pick & place**, enable **Joints** and slow playback to 0.25×. The Natural model shows the right knee and hock angles as the beak descends. Move the peanut out of reach to see the grasp fail.
 - Drag the scene to orbit. Scroll or pinch to zoom around the cursor or touch midpoint. Shift-drag or move two fingers together to pan. With the viewport focused, use the arrow keys, +, − and Home.
 - **Reset view** restores the camera. The circular arrow resets simulated time and parameters. Choose **Wireframe** to inspect the meshes.
+- Playback loops by default. Finished trials hold their result for 1.5 simulated seconds, then repeat with your controls and camera intact. **Pause** freezes the motion and the countdown. **Play** resumes where you left off.
 
 ## Learning order
 
@@ -63,7 +64,7 @@ The simulator has 24 capabilities. **Foundations** has six original behaviors. *
 | [Mapping](https://andrewyu.co/robocro/#mapping) | Ray-based occupancy grid | Coverage and false occupancy | Static map, known sensor pose. [Model](src/labs/mapping.js) |
 | [Pursuit](https://andrewyu.co/robocro/#pursuit) | Pure pursuit on a sampled S-curve | Cross-track error and turn limits | Kinematic unicycle base. [Model](src/labs/pursuit.js) |
 
-The plots show up to six seconds of simulated time at 30 samples per second. Completed scans, routes and walks hold the last trace for inspection. The floor grid has 5 cm spacing. The scale bar follows the orthographic camera.
+The plots show up to six seconds of simulated time at 30 samples per second. Pause at the end of a trial to inspect the last trace before it clears. The floor grid has 5 cm spacing. The scale bar follows the orthographic camera.
 
 ## Run a controlled comparison
 

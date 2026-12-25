@@ -1,6 +1,6 @@
 // Cache only this simulator's runtime files, within this installation's scope.
 const prefix = 'robocro-' + self.registration.scope + '-'
-const version = prefix + 'v3'
+const version = prefix + 'v4'
 const files = [
 	'./', './index.html', './mark.svg', './style.css', './vendor/three-0.169.0.module.min.js',
 	...['anime', 'app', 'geometry', 'camera', 'controllers', 'kinematics', 'model', 'renderer', 'simulation',

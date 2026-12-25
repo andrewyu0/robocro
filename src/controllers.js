@@ -40,7 +40,7 @@ export function gaze(s) {
 
 export function pickState(far, rig) {
 	const start = { ...rig.source, z: rig.source.z + (far ? 7 : 0) }
-	return { start, nut: { ...start }, far, held: false, deposited: false,
+	return { start, nut: { ...start }, far, held: false, deposited: false, done: false,
 		phase: 'Approach', error: distance(start, toolCentre({ yaw: 0, pitch: 0, crouch: 0, jaw: 1 }, rig)) }
 }
 
@@ -74,10 +74,12 @@ export function pick(s) {
 		Object.assign(p, a.pose, { jaw: open })
 		k.error = distance(toolCentre(p, rig), k.start)
 		k.phase = 'Out of reach'
+		k.done = true
 		return
 	}
 	const tool = toolCentre(p, rig)
-	k.phase = t > 8.9 ? (k.deposited ? 'Complete' : 'Missed') : label
+	k.done = t > frames.at(-1)[0]
+	k.phase = k.done ? (k.deposited ? 'Complete' : 'Missed') : label
 	k.error = distance(tool, t < 3.8 ? k.start : tray)
 	if (s.ticks === Math.round(2.55 / dt) && a.reachable && canGrasp(p, k.nut, rig)) k.held = true
 	if (k.held && p.jaw > gripAngle(rig) + .1) {
