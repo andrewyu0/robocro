@@ -73,6 +73,7 @@ The simulator has 24 capabilities. **Foundations** has six original behaviors. *
 | [Costmap](https://andrewyu.co/robocro/#costmap) | Weighted grid search | Route length and bottleneck | Conservative square clearance. [Model](src/labs/costmap.js) |
 | [Replan](https://andrewyu.co/robocro/#replan) | Online route repair | Detection lead and remaining moves | Deterministic gate closure. [Model](src/labs/replan.js) |
 | [Particles](https://andrewyu.co/robocro/#particles) | Monte Carlo localization | Posterior position error and effective sample size | Known heading and map. [Model](src/labs/particles.js) |
+| [Scan fit](https://andrewyu.co/robocro/#scanfit) | Iterative closest point | Residual versus pose error | Rigid 2D scan without outlier rejection. [Model](src/labs/scanfit.js) |
 
 The plots show up to six seconds of simulated time at 30 samples per second. Pause at the end of a trial to inspect the last trace before it clears. The floor grid has 5 cm spacing. The scale bar follows the orthographic camera.
 
