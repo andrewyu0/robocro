@@ -65,6 +65,7 @@ The simulator has 24 capabilities. **Foundations** has six original behaviors. *
 | [Pursuit](https://andrewyu.co/robocro/#pursuit) | Pure pursuit on a sampled S-curve | Cross-track error and turn limits | Kinematic unicycle base. [Model](src/labs/pursuit.js) |
 | [Frames](https://andrewyu.co/robocro/#frames) | World-to-body transform | Pointing error | Ideal yaw with hard stops. [Model](src/labs/frames.js) |
 | [Reach](https://andrewyu.co/robocro/#reach) | Workspace sweep | Cartesian residual and reachable rail | Analytic downward IK branch. [Model](src/labs/reach.js) |
+| [Backlash](https://andrewyu.co/robocro/#backlash) | Gear play under reversal | Lost angle and output range | Ideal backlash, no friction. [Model](src/labs/backlash.js) |
 
 The plots show up to six seconds of simulated time at 30 samples per second. Pause at the end of a trial to inspect the last trace before it clears. The floor grid has 5 cm spacing. The scale bar follows the orthographic camera.
 

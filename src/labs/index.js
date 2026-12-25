@@ -18,10 +18,11 @@ import { mapping } from './mapping.js'
 import { pursuit } from './pursuit.js'
 import { frames } from './frames.js'
 import { reach } from './reach.js'
+import { backlash } from './backlash.js'
 
 export const labs = {
 	servo, kalman, calibrate, contact, planner, gait,
 	trajectory, jacobian, resonance, gearing, grip, recovery,
 	stereo, imu, odometry, localize, mapping, pursuit,
-	frames, reach
+	frames, reach, backlash
 }
