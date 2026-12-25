@@ -1,0 +1,33 @@
+// Cache only this simulator's runtime files, within this installation's scope.
+const prefix = 'robocro-' + self.registration.scope + '-'
+const version = prefix + 'v1'
+const files = [
+	'./', './index.html', './mark.svg', './style.css', './vendor/three-0.169.0.module.min.js',
+	...['anime', 'app', 'geometry', 'camera', 'controllers', 'kinematics', 'model', 'renderer', 'simulation',
+		'software', 'ui'].map(name => './src/' + name + '.js')
+].map(path => new URL(path, self.registration.scope).href)
+
+self.addEventListener('install', event => {
+	event.waitUntil(caches.open(version).then(cache => cache.addAll(files)))
+})
+self.addEventListener('activate', event => {
+	event.waitUntil((async () => {
+		for (const key of await caches.keys()) {
+			if (key.startsWith(prefix) && key !== version) await caches.delete(key)
+		}
+		await self.clients.claim()
+	})())
+})
+self.addEventListener('fetch', event => {
+	if (event.request.method !== 'GET' || !files.includes(event.request.url)) return
+	event.respondWith((async () => {
+		const cache = await caches.open(version)
+		try {
+			const response = await fetch(event.request)
+			if (response.ok) await cache.put(event.request, response.clone())
+			return response
+		} catch {
+			return cache.match(event.request)
+		}
+	})())
+})

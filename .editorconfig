@@ -1,0 +1,6 @@
+root = true
+
+[*.{js,cjs,html,svg,css}]
+indent_style = tab
+indent_size = 2
+tab_width = 2

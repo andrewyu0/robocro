@@ -1,0 +1,93 @@
+# ROBOCRO
+
+ROBOCRO is a browser-based robotics simulator for exploring kinematics and feedback with a virtual 25 cm crow.
+
+[Open the live demo](https://andrewyu.co/robocro/) · [Anime preview](docs/anime.png) · [Wing motion preview](docs/wings.png)
+
+[![The Natural crow turns its head toward a target, with current and target angles alongside the model](docs/robocro.png)](https://andrewyu.co/robocro/)
+
+**Natural** opens with a long, low tail, layered feathers and hinged legs. **Anime** uses a compact shell, bright eyes and a shorter stance. Both run all six controllers. Switching models restarts the selected capability with its own dimensions, mass estimates, reach targets and camera.
+
+## Try it
+
+- In **Look**, drag the orange target. In **Track**, raise sensor delay to 300 ms and move the target again. Watch the solid response cross the dashed target.
+- In **Pick & place**, enable **Joints** and slow playback to 0.25×. The Natural model shows the right knee and hock angles as the beak descends. Move the peanut out of reach to see the grasp fail.
+- Drag the scene to orbit. Scroll or pinch to zoom around the cursor or touch midpoint. Shift-drag or move two fingers together to pan. With the viewport focused, use the arrow keys, +, − and Home.
+- **Reset view** restores the camera. The circular arrow resets simulated time and parameters. Choose **Wireframe** to inspect the meshes.
+
+## Capabilities
+
+| Behavior | Algorithm or mechanism | Measured state | Limitations |
+|---|---|---|---|
+| Look | Rate-limited yaw and pitch, up to 26°/s per axis | Current and target joint angles | Manual target or scripted path. Idle blinks, tilts and hops are scripted. |
+| Track | Proportional angular velocity from delayed per-axis error, gain 2.8/s, capped at 110°/s | Angle between the actual and desired direction vectors, yaw response, delay | Delay is rounded to a 120 Hz tick. The simulated sensor reads the target directly. |
+| Pick & place | Analytic inverse kinematics (IK) at pickup and release, scripted interpolation between poses | Jaw midpoint error to the active waypoint, grip state, phase | Two-tip contact approximation. No friction, force closure or collision solver. |
+| Follow | Local range feedback with approach, hold and back-up states | Base-to-base spacing, requested spacing, active state | Scripted leader and steps. Instant heading updates, no obstacle avoidance. |
+| Balance | Project a three-mass estimate onto a six-point support polygon | Lean, lateral offset and signed distance to the boundary | Static geometry. Nudge prescribes a lean, without momentum, falls or recovery. |
+| Wings | Scripted five-second extension, hold, retraction and rest | Mirrored shoulder angles, elbow flexion and phase | Joint kinematics only. No aerodynamic forces or lift. |
+
+The plots show the most recent six seconds of simulation at 30 samples per second. The floor grid has 5 cm spacing. The scale bar follows the orthographic camera.
+
+## How the model works
+
+```mermaid
+flowchart LR
+  U[User input] --> C[Controller] --> J[Joint commands] --> S[Robot state]
+  S --> R[3D rendering]
+  S --> T[Telemetry]
+  S -->|Measured state| C
+```
+
+**Kinematics.** A fixed 1/120 s step advances the model independently of rendering. The frame accumulator caps elapsed wall time at 100 ms per frame to avoid replaying a suspended tab. Coordinates are in centimeters, with +Y up and +Z forward. On the Natural model the leg solver intersects a 4.5 cm shank and 6.2 cm lower link, choosing the rearward hinge position. This lets the body crouch over planted feet.
+
+**Reach and contact.** At a given jaw angle, the reach to the midpoint is the hinge offset plus the jaw length times the cosine of that angle. The solver finds yaw from horizontal bearing, downward pitch from horizontal reach and crouch from the vertical residual. It clamps the joints and checks the result by forward kinematics. A grasp requires a reachable solution, center error of at most 1.8 mm and half-aperture error below 0.2 mm. The peanut follows the moving midpoint until the jaws open. The displayed error switches from the pickup point to the tray at transfer.
+
+**Feedback.** Track stores the last 61 error samples, covering up to 500 ms of delay. Follow enters hold within 0.45 cm of the requested gap and leaves it beyond 1.4 cm. These thresholds suppress repeated switching near the desired gap.
+
+**Stability.** The assumed head, trunk and leg mass fractions are 22/68/10% for Natural and 48/42/10% for Anime. A positive margin places the projection inside the nominal footprint, zero on an edge and a negative value outside. These assumptions are illustrative.
+
+## Run and test
+
+Use Python 3 for static serving and Node.js 22 or newer for tests. The demo has no build step, backend or runtime package install.
+
+```sh
+git clone https://github.com/andrewyu0/robocro.git
+cd robocro
+npm test
+npm run serve
+```
+
+Open [localhost on port 8000](http://127.0.0.1:8000/). The repository includes [Three.js r169](vendor/three-LICENSE.txt). The software renderer projects the same geometry if WebGL 2 is unavailable. It uses simpler shading and may run more slowly. A scoped service worker caches runtime assets after a successful HTTPS or localhost load where browser storage is allowed.
+
+For the optional browser suite, install Google Chrome and run these commands in a second terminal in the project directory. Playwright is a test tool only.
+
+```sh
+npm install --no-save --package-lock=false playwright@1.62.1
+npm run check:browser
+npm run check:browser -- https://andrewyu.co/robocro/
+```
+
+The browser suite drives both models, desktop and emulated touch controls, mobile layout, subpath loading, software fallback and offline reload. The Node suite checks limits, IK, jaw transforms, contact eligibility, release, leg lengths, tracking, spacing, stability, wing bounds and reset reproducibility.
+
+## Source map
+
+| File | Responsibility |
+|---|---|
+| [app](src/app.js) · [UI](src/ui.js) | Inputs, playback, model selection, telemetry and plots |
+| [Simulation](src/simulation.js) · [controllers](src/controllers.js) | Deterministic state, stepping, feedback and scripted waypoints |
+| [Kinematics](src/kinematics.js) | Rig dimensions, joint limits, forward and inverse maps, contact and support geometry |
+| [Natural](src/model.js) · [Anime](src/anime.js) · [geometry](src/geometry.js) | Original procedural meshes, linked joints and pose application |
+| [Renderer](src/renderer.js) · [camera](src/camera.js) · [software](src/software.js) | Scene, inspection overlays, orbit controls and CPU rasterization |
+
+GitHub Pages serves the root of `main` with `.nojekyll`. All runtime paths are relative to the project.
+
+## Scope and roadmap
+
+V1 demonstrates repeatable motion, geometric reach checks and feedback against simulated measurements. It supplies no evidence of a trained policy, reliable physical grasping, dynamic balance or simulation-to-real transfer.
+
+1. Add a physics-backed model with calibrated masses, joint torques and contacts.
+2. Record demonstrations with synchronized observations and commands.
+3. Train and evaluate a policy against the scripted baselines.
+4. Validate a controlled physical prototype against the simulator.
+
+[Pollen Robotics’ Microduck](https://pollen-robotics.com/microduck/) inspired the tabletop scale and playful product concept. ROBOCRO is independent and unaffiliated. The crow models, motion and illustrations were created for this project.

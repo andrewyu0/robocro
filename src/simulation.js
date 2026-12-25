@@ -1,0 +1,53 @@
+import { rigs, rest, stability } from './kinematics.js'
+import { dt, gaze, pick, pickState, follow, balance, wingCycle } from './controllers.js'
+
+export function initial(mode = 'look', far = false, variant = 'natural') {
+	const rig = rigs[variant], pitch = variant === 'anime' ? 5 : -7
+	const pose = rest(), leader = rest()
+	if (mode === 'look') Object.assign(pose, { yaw: 5, pitch, roll: 6 })
+	if (mode === 'follow') {
+		pose.x = rig.start[0]
+		pose.z = rig.start[1]
+		pose.heading = 44
+		leader.x = rig.pathRadius
+	}
+	return { mode, rig, variant, pose, leader, ticks: 0, time: 0, auto: true,
+		target: { yaw: 5, pitch }, error: 0, samples: [], delay: 120,
+		pick: pickState(far, rig), path: 0, gap: rig.gap[0] + Math.floor((rig.gap[1]-rig.gap[0])/2), follow: { range: Math.hypot(leader.x-pose.x,pose.z), state: 'Approach' },
+		lean: 0, nudge: -10, stability: stability(0,rig), amplitude: 100, phase: 'Folded', history: [] }
+}
+
+export function step(s) {
+	s.time = ++s.ticks * dt
+	const { pose: p, time: t } = s
+	p.hop = 0
+	p.blink = Math.max(0, 1 - Math.abs((t + 1) % 4.7 - 3.74) * 8)
+	switch (s.mode) {
+		case 'look':
+		case 'track': gaze(s); break
+		case 'pick': pick(s); break
+		case 'follow':
+			follow(s)
+			s.leader.blink = Math.max(0, 1 - Math.abs(t % 3.9 - 1) * 8)
+			break
+		case 'balance':
+			balance(s)
+			s.stability = stability(p.lean,s.rig)
+			break
+		case 'wings':
+			const cycle = wingCycle(t, s.amplitude)
+			p.shoulder = cycle.shoulder
+			p.elbow = cycle.elbow
+			s.phase = cycle.phase
+			break
+	}
+	if (s.ticks % 4 === 0) {
+		const pair = {
+			look: [p.yaw, s.target.yaw], track: [p.yaw, s.target.yaw],
+			pick: [s.pick.error], follow: [s.follow.range, s.gap],
+			balance: [s.stability.margin, 0], wings: [p.shoulder, p.elbow]
+		}[s.mode]
+		s.history.push(pair)
+		if (s.history.length > 180) s.history.shift()
+	}
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="Explore six robotics mechanisms with ROBOCRO, a pocket-sized virtual crow. An interactive 3D simulator for kinematics and feedback.">
+	<title>ROBOCRO · Robotics simulator</title>
+	<link rel="icon" href="./mark.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="./style.css">
+	<script type="module" src="./src/app.js"></script>
+</head>
+<body>
+	<main>
+		<header>
+			<div class="brand"><img src="./mark.svg" alt="" width="45" height="39"><h1>ROBOCRO</h1><span class="tag">V1</span></div>
+			<div class="variant" role="group" aria-label="Crow model">
+				<button id="natural" aria-pressed="true">Natural</button>
+				<button id="anime" aria-pressed="false">Anime</button>
+			</div>
+			<a href="https://github.com/andrewyu0/robocro" class="repo" aria-label="GitHub repository">
+				<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .8A11.4 11.4 0 0 0 8.39 23c.57.1.78-.25.78-.55v-2.13c-3.17.69-3.84-1.35-3.84-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.03-.71.08-.7.08-.7 1.14.08 1.74 1.17 1.74 1.17 1.01 1.74 2.67 1.24 3.32.95.11-.74.4-1.24.72-1.53-2.53-.28-5.19-1.26-5.19-5.63 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.46.11-3.03 0 0 .96-.31 3.14 1.17a10.8 10.8 0 0 1 5.71 0c2.18-1.48 3.13-1.17 3.13-1.17.63 1.57.24 2.74.12 3.03a4.4 4.4 0 0 1 1.17 3.07c0 4.38-2.66 5.34-5.2 5.63.41.36.78 1.05.78 2.12v3.14c0 .31.2.66.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg>
+				<span class="link-text">GitHub</span> <span data-icon="external"></span>
+			</a>
+		</header>
+		<div class="intro">
+			<div><h2>What this does</h2><p>Explore how a 25 cm robotic crow moves, senses and responds in a 3D simulation.</p></div>
+			<div><h2>How to try it</h2><p>Choose a capability. Drag to rotate, scroll or pinch to zoom, and use two fingers to pan.</p></div>
+		</div>
+		<section id="lab" aria-label="Robotics simulator">
+			<div class="stage">
+				<canvas id="floor" aria-hidden="true"></canvas>
+				<canvas id="robot" tabindex="0" aria-label="3D crow. Drag or use arrow keys to rotate, plus and minus to zoom, Home to reset the camera."></canvas>
+				<canvas id="overlay" aria-hidden="true"></canvas>
+				<div class="status mono"><i></i><span id="status">Live</span><time>00:00.0</time></div>
+				<div id="hinges" class="mono"></div>
+				<div class="view">
+					<button type="button" id="reset-view" title="Reset view"><span data-icon="view"></span>Reset view</button>
+					<button type="button" id="expand" title="Expand view" aria-label="Expand view" data-icon="expand"></button>
+				</div>
+				<div class="transport">
+					<button id="play" title="Pause" aria-label="Pause" data-icon="pause"></button>
+					<button id="restart" title="Restart simulation" aria-label="Restart simulation" data-icon="restart"></button>
+					<label class="speed" title="Playback speed">
+						<select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+						<span data-icon="chevron"></span>
+					</label>
+					<b></b>
+					<button id="joints" aria-pressed="false"><span data-icon="joints"></span>Joints</button>
+					<button id="wire" aria-pressed="false"><span data-icon="wire"></span>Wireframe</button>
+				</div>
+			</div>
+			<aside>
+				<div class="row"><h2 class="mono">Capabilities</h2><span class="mono muted" id="counter">01 / 06</span></div>
+				<div id="modes" role="group" aria-label="Capabilities"></div>
+				<div class="row mode-title"><h2 id="title">Look</h2><div id="action"></div></div>
+				<p id="explain"></p>
+				<div id="parameter"></div>
+				<div class="row data-heading"><h3 class="mono">Telemetry</h3><span data-icon="signal"></span></div>
+				<div id="readings"></div>
+				<div class="chart">
+					<canvas id="plot" aria-label="Six seconds of simulated measurements"></canvas>
+					<div class="row" id="legend"></div>
+				</div>
+			</aside>
+		</section>
+		<footer><span>Simulated mechanisms only. No trained policy or physical hardware.</span>
+			<a href="https://github.com/andrewyu0/robocro#capabilities">Mechanism notes <span data-icon="external"></span></a>
+		</footer>
+	</main>
+</body>
+</html>
