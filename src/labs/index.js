@@ -25,11 +25,12 @@ import { braking } from './braking.js'
 import { frontier } from './frontier.js'
 import { costmap } from './costmap.js'
 import { replan } from './replan.js'
+import { particles } from './particles.js'
 
 export const labs = {
 	servo, kalman, calibrate, contact, planner, gait,
 	trajectory, jacobian, resonance, gearing, grip, recovery,
 	stereo, imu, odometry, localize, mapping, pursuit,
 	frames, reach, backlash, sampling, rangefinder, braking,
-	frontier, costmap, replan
+	frontier, costmap, replan, particles
 }
