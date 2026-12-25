@@ -17,4 +17,8 @@ import { localize } from './localize.js'
 import { mapping } from './mapping.js'
 import { pursuit } from './pursuit.js'
 
-export const labs = { servo, kalman, calibrate, contact, planner, gait, trajectory, jacobian, resonance, gearing, grip, recovery, stereo, imu, odometry, localize, mapping, pursuit }
+export const labs = {
+	servo, kalman, calibrate, contact, planner, gait,
+	trajectory, jacobian, resonance, gearing, grip, recovery,
+	stereo, imu, odometry, localize, mapping, pursuit
+}

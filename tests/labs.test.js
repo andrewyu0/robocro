@@ -31,3 +31,26 @@ test('completed experiments retain their last reading until the next trial', () 
 		assert.ok(!lab.complete(s))
 	}
 })
+
+test('Motion and Autonomy stay finite at slider corners and replay the same first trace',()=>{
+	const ids=Object.keys(labs).filter(id=>labs[id].topic)
+	assert.equal(ids.length,12)
+	for (const variant of ['natural','anime']) for (const id of ids) {
+		const spec=labs[id]
+		for (let corner=0;corner<4;corner++) {
+			const s=initial(id,false,variant)
+			spec.sliders.forEach(([key,,min,max],i)=>{s.lab[key]=corner & (1<<i) ? max : min})
+			if (spec.toggleParam) s.lab.enabled=Boolean(corner%2)
+			spec.change(s)
+			for(let i=0;i<120;i++) step(s)
+			const trace=s.history.slice()
+			for(let i=0;i<2520;i++) step(s)
+			assert.ok(Object.values(s.pose).every(Number.isFinite),variant+' '+id)
+			assert.ok(s.history.flat().every(v=>v===null || Number.isFinite(v)),id)
+			assert.ok(spec.data(s).every(row=>!(/NaN|Infinity|undefined/.test(row.join()))),id)
+			spec.action(s,'Replay')
+			for(let i=0;i<120;i++) step(s)
+			assert.deepEqual(s.history,trace,id)
+		}
+	}
+})

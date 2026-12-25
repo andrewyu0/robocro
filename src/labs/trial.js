@@ -6,6 +6,7 @@ function reset(s,start) {
 	const experiment = s.lab
 	Object.assign(s.pose,rest())
 	s.history.length = 0
+	s.ticks = s.time = 0
 	experiment.tick = 0
 	experiment.done = false
 	start(s)

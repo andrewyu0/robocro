@@ -15,9 +15,26 @@ ROBOCRO is a browser-based robotics simulator for exploring kinematics and feedb
 - Drag the scene to orbit. Scroll or pinch to zoom around the cursor or touch midpoint. Shift-drag or move two fingers together to pan. With the viewport focused, use the arrow keys, +, − and Home.
 - **Reset view** restores the camera. The circular arrow resets simulated time and parameters. Choose **Wireframe** to inspect the meshes.
 
+## Learning order
+
+Make a prediction before each run. Sketch the expected trace, change one parameter and explain the first point where the result surprises you. Reproduce a failure on both models, then check the model and its test in the guide.
+
+Work down the middle column for a first pass through the original twelve. On a second pass, use the last column to test a harder version of the same question.
+
+| Question | First pass | Follow-up experiment |
+|---|---|---|
+| Can the joint make the move? | [Look](https://andrewyu.co/robocro/#look) then [Wings](https://andrewyu.co/robocro/#wings). Separate angular rate from the shape of a scripted path. | [Trajectory](https://andrewyu.co/robocro/#trajectory) then [Jacobian](https://andrewyu.co/robocro/#jacobian). Predict the peak joint speed for a smooth move and a constant tip speed. |
+| Why does feedback fail? | [Track](https://andrewyu.co/robocro/#track) then [Wing servo](https://andrewyu.co/robocro/#servo). Distinguish late measurements, weak damping and insufficient torque. | [Gearing](https://andrewyu.co/robocro/#gearing) then [Resonance](https://andrewyu.co/robocro/#resonance). Find the fastest ratio and the frequency that amplifies vibration. |
+| Can I trust the measurement? | [Calibrate](https://andrewyu.co/robocro/#calibrate) then [Kalman](https://andrewyu.co/robocro/#kalman). Test an unseen angle, then predict through a dropout. | [Stereo](https://andrewyu.co/robocro/#stereo) then [IMU](https://andrewyu.co/robocro/#imu). Compare quantization with accumulating bias. |
+| Will the object stay in the beak? | [Pick & place](https://andrewyu.co/robocro/#pick) then [Contact](https://andrewyu.co/robocro/#contact). Solve for a pose and compare force on two surfaces. | [Grip](https://andrewyu.co/robocro/#grip). Calculate the tilt at first slip before starting the trial. |
+| Can the body stay upright? | [Balance](https://andrewyu.co/robocro/#balance) then [Gait](https://andrewyu.co/robocro/#gait). Mark the instant that lifting a foot removes support. | [Recovery](https://andrewyu.co/robocro/#recovery). Show how a push can require a corrective step even with the body above the feet. |
+| Can the robot get there? | [Follow](https://andrewyu.co/robocro/#follow) then [A* path](https://andrewyu.co/robocro/#planner). Distinguish a local spacing rule from search over an entire map. | [Odometry](https://andrewyu.co/robocro/#odometry) → [Localize](https://andrewyu.co/robocro/#localize) → [Mapping](https://andrewyu.co/robocro/#mapping) → [Pursuit](https://andrewyu.co/robocro/#pursuit). Diagnose motion drift, ambiguity, unknown space and missed turns separately. |
+
+These are independent experiments. A map, route or state estimate from one lab does not automatically feed another.
+
 ## Capabilities
 
-Start with **Foundations** for individual motions. Choose **Robotics labs** for controlled experiments. Each lab has a guide with two settings to compare and a model you can inspect. Copy its URL to reopen the lab at its defaults.
+The simulator has 24 capabilities. **Foundations** has six original behaviors. **Robotics labs** has three groups of six experiments each, organized under **Core**, **Motion** and **Autonomy**. Each lab has a guide with two settings to compare and a model you can inspect. Copy its URL to reopen the lab at its defaults.
 
 | Behavior | Algorithm or mechanism | Measured state | Limitations |
 |---|---|---|---|
@@ -98,8 +115,10 @@ For the optional browser suite, install Google Chrome and run these commands in 
 npm install --no-save --package-lock=false playwright@1.62.1
 npm run check:browser
 npm run check:labs
+npm run check:topics
 npm run check:browser -- https://andrewyu.co/robocro/
 npm run check:labs -- https://andrewyu.co/robocro/
+npm run check:topics -- https://andrewyu.co/robocro/
 ```
 
 The browser suite drives both models, desktop and emulated touch controls, mobile layout, subpath loading, software fallback and offline reload. The lab suite exercises each failure, recovery, guide and direct link. The Node suite checks the numerical models, limits, IK, jaw transforms, contact eligibility, release, leg lengths, tracking, spacing, stability, wing bounds and reset reproducibility.
