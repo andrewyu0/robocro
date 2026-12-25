@@ -1,5 +1,6 @@
 import { servo } from './servo.js'
 import { kalman } from './kalman.js'
 import { calibrate } from './calibrate.js'
+import { contact } from './contact.js'
 
-export const labs = { servo, kalman, calibrate }
+export const labs = { servo, kalman, calibrate, contact }

@@ -32,6 +32,33 @@ function tabletop(scene,tray) {
 	}
 	return { props, stand, nut }
 }
+function springPad(scene) {
+	const root = group(scene)
+	const steel = new T.MeshStandardMaterial({ color: 0x989c9f, metalness: .32 })
+	const rubber = new T.MeshStandardMaterial({ color: 0x383b3f })
+	disc(root, rubber, [0,.23,0], 3.2,.46)
+	const stem = disc(root, steel, [0,0,0], 1.7,1)
+	const collar = disc(root, rubber, [0,0,0], 2.1,.35)
+	const pad = group(root)
+	disc(pad, rubber, [0,-.31,0], 2.5,.62)
+	disc(pad, accent, [0,-.42,0], 2.52,.12)
+	const helix = Array.from({length:101},(_,i) => {
+		const a = i*Math.PI/10
+		return new T.Vector3(1.45*Math.sin(a),i/100,1.45*Math.cos(a))
+	})
+	const spring = part(root,new T.TubeGeometry(new T.CatmullRomCurve3(helix),140,.086,6),steel,0,0,0)
+	return s => {
+		root.visible = s.mode === 'contact'
+		if (!root.visible) return
+		const {restY,height,z} = s.lab
+		const base = restY-6
+		root.position.z = z
+		stem.position.y = base/2
+		stem.scale.y = collar.position.y = spring.position.y = base
+		spring.scale.y = height-base-.62
+		pad.position.y = height
+	}
+}
 function display(canvas, scene) {
 	const gl = canvas.getContext('webgl2', { alpha: true, antialias: true })
 	if (!gl) { canvas.dataset.renderer = 'cpu'; return software(canvas) }
@@ -83,6 +110,7 @@ export function viewport(moveTarget) {
 	const bg = document.querySelector('#floor').getContext('2d')
 	const fg = document.querySelector('#overlay').getContext('2d')
 	const scene = new T.Scene()
+	const updatePad = springPad(scene)
 	const models = new Map()
 	function modelFor(variant) {
 		if (!models.has(variant)) {
@@ -214,6 +242,7 @@ export function viewport(moveTarget) {
 		}
 		fg.clearRect(0,0,w,h)
 		ground()
+		updatePad(s)
 		drawCrow(bird, s.pose, joints)
 		if (joints && s.variant === 'natural') {
 			const [ankle,hock,knee,hip] = [1,11,12,14].map(i=>world(bird.joints[i]))
