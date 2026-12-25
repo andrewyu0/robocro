@@ -134,9 +134,11 @@ async function exercise(page,touch) {
 	await camera(page,touch)
 	await hit('#restart')
 	assert.equal(await timer(),'00:00.0')
+	await page.selectOption('#speed',{label:'4×'})
+	assert.equal(await page.inputValue('#speed'),'4')
 	await hit('#play')
-	await page.selectOption('#speed','2')
 	await page.waitForFunction(()=>document.querySelector('time').textContent >= '00:00.6')
+	await page.selectOption('#speed','2')
 	for (const key of ['joints','wire']) {
 		await hit('#'+key)
 		assert.equal(await page.getAttribute('#'+key,'aria-pressed'),'true')
