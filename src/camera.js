@@ -1,3 +1,4 @@
+import { labs } from './labs/index.js'
 import * as T from '../vendor/three-0.169.0.module.min.js'
 import { clamp, rad } from './kinematics.js'
 
@@ -33,7 +34,7 @@ export function orbit(element, onTarget) {
 	function reset(next = mode, model = variant) {
 		variant = model
 		mode = next
-		const [az, el, vh, vw, y, z] = (variant === 'anime' ? animeHome : home)[mode]
+		const [az, el, vh, vw, y, z] = (variant === 'anime' ? animeHome : home)[mode] ?? labs[mode].camera
 		yaw = az
 		elevation = el
 		height = vh

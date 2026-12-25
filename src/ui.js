@@ -1,3 +1,5 @@
+import { labs } from './labs/index.js'
+
 const icons = {
 	look: '<path d="M2 12Q12-4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3.3"/>',
 	track: '<path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/>',
@@ -17,7 +19,7 @@ const icons = {
 	signal: '<path d="M1 12h5l3-8 5 16 3-8h6"/>',
 	external: '<path d="M6 18 18 6M7 6h11v11"/>'
 }
-export const icon = name => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>'
+export const icon = name => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(icons[name] ?? labs[name].icon)+'</svg>'
 export const el = id => document.getElementById(id)
 const deg = value => value.toFixed(1)+'°'
 const cm = value => value.toFixed(1)+' cm'
@@ -63,9 +65,16 @@ export const modes = {
 		slider: ['amplitude','Max sweep',20,108,1,'°'],
 		data: s => [['Shoulder L / R',deg(s.pose.shoulder)+' / '+deg(s.pose.shoulder)],['Elbow',deg(s.pose.elbow)],['Phase',s.phase]],
 		plot: ['Shoulder','Elbow'], bounds: [0,111]
-	}
+	},
+	...labs
 }
+const lastChoice = { foundations: 'look', experiments: Object.keys(labs)[0] }
 export function setup(select) {
+	for (const bank of Object.keys(lastChoice)) {
+		el(bank).onclick = () => {
+			if (el(bank).getAttribute('aria-pressed') !== 'true') select(lastChoice[bank])
+		}
+	}
 	document.querySelectorAll('[data-icon]').forEach(node => node.innerHTML = icon(node.dataset.icon))
 	for (const [key, mode] of Object.entries(modes)) {
 		const button = document.createElement('button')
@@ -78,8 +87,19 @@ export function setup(select) {
 
 export function panel(s, action) {
 	const m = modes[s.mode], keys = Object.keys(modes)
-	keys.forEach(k => el(k).setAttribute('aria-pressed',s.mode === k))
-	el('counter').textContent = '0'+(keys.indexOf(s.mode)+1)+' / 06'
+	const bank = s.lab ? 'experiments' : 'foundations'
+	lastChoice[bank] = s.mode
+	for (const id of Object.keys(lastChoice)) el(id).setAttribute('aria-pressed',id === bank)
+	for (const k of keys) {
+		el(k).hidden = Boolean(labs[k]) !== Boolean(s.lab)
+		el(k).setAttribute('aria-pressed',s.mode === k)
+	}
+	el('counter').textContent = String(keys.indexOf(s.mode)+1).padStart(2,'0')+' / '+keys.length
+	el('guide').hidden = !m.guide
+	if (m.guide) {
+		const [question, experiment, challenge, equation, assumptions] = m.guide
+		el('guide').innerHTML = '<summary>Experiment guide</summary><h3>'+question+'</h3><p>'+experiment+'</p><p>'+challenge+'</p><code>'+equation+'</code><p>'+assumptions+'</p>'
+	}
 	el('title').textContent = m.title
 	el('explain').textContent = m.text
 	el('action').replaceChildren()
@@ -101,18 +121,24 @@ export function panel(s, action) {
 			el(m.toggle ? 'action' : 'parameter').append(b)
 		}
 	}
-	if (m.slider) {
-		const [key, label, min, max, step, unit] = typeof m.slider === "function" ? m.slider(s) : m.slider
-		el('parameter').innerHTML = '<label for="range">'+label+'<output id="value"></output></label><input type="range" id="range">'
-		const input = el('range')
-		Object.assign(input,{ min, max, step, value: s[key] })
-		input.oninput = () => {
-			s[key] = Number(input.value)
-			el('value').textContent = s[key]+unit
-			input.setAttribute('aria-valuetext', s[key]+unit)
+	const sliders = m.sliders ?? (m.slider ? [typeof m.slider === 'function' ? m.slider(s) : m.slider] : [])
+	const params = s.lab ?? s
+	sliders.forEach(([key, label, min, max, step, unit],i) => {
+		const id = 'range'+(i || ''), value = 'value'+(i || '')
+		el('parameter').insertAdjacentHTML('beforeend','<label for="'+id+'">'+label+'<output id="'+value+'"></output></label><input type="range" id="'+id+'">')
+		const input = el(id)
+		Object.assign(input,{ min, max, step, value: params[key] })
+		const show = () => {
+			el(value).textContent = params[key]+unit
+			input.setAttribute('aria-valuetext', params[key]+unit)
 		}
-		input.oninput()
-	}
+		input.oninput = () => {
+			params[key] = Number(input.value)
+			m.change?.(s,key)
+			show()
+		}
+		show()
+	})
 	const labels = m.labels ? '<div class="reading triple labels">'+m.labels.map(x=>'<span>'+x+'</span>').join('')+'</div>' : ''
 	el('readings').innerHTML = labels + m.data(s).map(([name,...values]) =>
 		'<div class="reading '+(m.labels?'triple':'')+'"><span>'+name+'</span>'+'<strong></strong>'.repeat(values.length)+'</div>').join('')
@@ -152,7 +178,7 @@ function plot(s,m) {
 }
 export function update(s) {
 	const m = modes[s.mode]
-	if (el('toggle')) el('toggle').setAttribute('aria-pressed',m.toggle ? s.auto : s.pick.far)
+	if (el('toggle')) el('toggle').setAttribute('aria-pressed',s.lab ? s.lab.enabled : m.toggle ? s.auto : s.pick.far)
 	const format = x => String(x).padStart(2,'0')
 	document.querySelector('time').textContent = format(Math.floor(s.time/60))+':'+format(Math.floor(s.time%60))+'.'+Math.floor(s.time*10)%10
 	const rows = document.querySelectorAll('.reading:not(.labels)')

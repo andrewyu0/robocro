@@ -6,7 +6,7 @@ ROBOCRO is a browser-based robotics simulator for exploring kinematics and feedb
 
 [![The Natural crow turns its head toward a target, with current and target angles alongside the model](docs/robocro.png)](https://andrewyu.co/robocro/)
 
-**Natural** opens with a long, low tail, layered feathers and hinged legs. **Anime** uses a compact shell, bright eyes and a shorter stance. Both run all six controllers. Switching models restarts the selected capability with its own dimensions, mass estimates, reach targets and camera.
+**Natural** opens with a long, low tail, layered feathers and hinged legs. **Anime** uses a compact shell, bright eyes and a shorter stance. Both run every capability. Switching models restarts the selected capability with its own dimensions, mass estimates, reach targets and camera.
 
 ## Try it
 
@@ -17,6 +17,8 @@ ROBOCRO is a browser-based robotics simulator for exploring kinematics and feedb
 
 ## Capabilities
 
+Start with **Foundations** for individual motions. Choose **Robotics labs** for controlled experiments. Each lab has a guide with two settings to compare and a model you can inspect. Copy its URL to reopen the lab at its defaults.
+
 | Behavior | Algorithm or mechanism | Measured state | Limitations |
 |---|---|---|---|
 | Look | Rate-limited yaw and pitch, up to 26°/s per axis | Current and target joint angles | Manual target or scripted path. Idle blinks, tilts and hops are scripted. |
@@ -25,6 +27,7 @@ ROBOCRO is a browser-based robotics simulator for exploring kinematics and feedb
 | Follow | Local range feedback with approach, hold and back-up states | Base-to-base spacing, requested spacing, active state | Scripted leader and steps. Instant heading updates, no obstacle avoidance. |
 | Balance | Project a three-mass estimate onto a six-point support polygon | Lean, lateral offset and signed distance to the boundary | Static geometry. Nudge prescribes a lean, without momentum, falls or recovery. |
 | Wings | Scripted five-second extension, hold, retraction and rest | Mirrored shoulder angles, elbow flexion and phase | Joint kinematics only. No aerodynamic forces or lift. |
+| [Wing servo](https://andrewyu.co/robocro/#servo) | Torque-limited PID, derivative on velocity and conditional integration | Angle, error, peak overshoot, torque | Identical rotary loads on both wings. [Model](src/labs/servo.js) |
 
 The plots show the most recent six seconds of simulation at 30 samples per second. The floor grid has 5 cm spacing. The scale bar follows the orthographic camera.
 

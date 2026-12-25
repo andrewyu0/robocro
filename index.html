@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="Explore six robotics mechanisms with ROBOCRO, a pocket-sized virtual crow. An interactive 3D simulator for kinematics and feedback.">
+	<meta name="description" content="Explore robotics mechanisms with ROBOCRO, a pocket-sized virtual crow. An interactive 3D simulator for kinematics and feedback.">
 	<title>ROBOCRO · Robotics simulator</title>
 	<link rel="icon" href="./mark.svg" type="image/svg+xml">
 	<link rel="stylesheet" href="./style.css">
@@ -56,11 +56,16 @@
 				</div>
 			</div>
 			<aside>
-				<div class="row"><h2 class="mono">Capabilities</h2><span class="mono muted" id="counter">01 / 06</span></div>
+				<div class="row"><h2 class="mono">Capabilities</h2><span class="mono muted" id="counter"></span></div>
+				<div class="banks" role="group" aria-label="Capability set">
+					<button id="foundations">Foundations</button>
+					<button id="experiments">Robotics labs</button>
+				</div>
 				<div id="modes" role="group" aria-label="Capabilities"></div>
 				<div class="row mode-title"><h2 id="title">Look</h2><div id="action"></div></div>
 				<p id="explain"></p>
 				<div id="parameter"></div>
+				<details id="guide" hidden></details>
 				<div class="row data-heading"><h3 class="mono">Telemetry</h3><span data-icon="signal"></span></div>
 				<div id="readings"></div>
 				<div class="chart">

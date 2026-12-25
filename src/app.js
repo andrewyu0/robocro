@@ -1,8 +1,9 @@
+import { labs } from './labs/index.js'
 import { initial, step } from './simulation.js'
 import { dt } from './controllers.js'
 import { clamp } from './kinematics.js'
 import { viewport } from './renderer.js'
-import { setup, panel, update, icon, el } from './ui.js'
+import { modes, setup, panel, update, icon, el } from './ui.js'
 
 let state, variant = 'natural', running = true, accumulator = 0, last, joints = false, wire = false
 const view = viewport((dx,dy) => {
@@ -26,7 +27,10 @@ function reset(mode, far = false) {
 	update(state)
 }
 function action(type) {
-	if (state.mode === 'pick') {
+	if (state.lab) {
+		labs[state.mode].action(state,type)
+		play(true)
+	} else if (state.mode === 'pick') {
 		reset('pick', type === 'toggle' ? !state.pick.far : state.pick.far)
 		play(true)
 	} else if (type === 'Nudge') {
@@ -49,8 +53,16 @@ for (const button of document.querySelectorAll('.variant button')) {
 		select(state.mode)
 	}
 }
-setup(select)
-select('look')
+function fromLink() {
+	const key = location.hash.slice(1)
+	select(Object.hasOwn(modes,key) ? key : 'look')
+}
+setup(key => {
+	history.replaceState(null,'','#'+key)
+	select(key)
+})
+window.addEventListener('hashchange',fromLink)
+fromLink()
 el('play').onclick = () => play(!running)
 el('restart').onclick = () => reset(state.mode)
 el('reset-view').onclick = () => view.reset()

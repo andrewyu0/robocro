@@ -195,3 +195,21 @@ footer a { white-space: nowrap; gap: 4px }
 }
 #hinges { position: absolute; top: 57px; left: 24px; pointer-events: none; font-size: 11px; letter-spacing: .02em; color: #525459 }
 @media(max-width: 860px) { #hinges { left: 14px; top: 48px; font-size: 10px } }
+
+[hidden] { display: none !important }
+.banks { display: flex; gap: 3px; margin-top: 11px; border-radius: 8px; padding: 3px; background: #eeefed }
+.banks button { flex: 1; color: #575a5d; padding: 6px; font-size: 13px; border-radius: 6px }
+.banks [aria-pressed=true] { background: white; color: var(--ink); font-weight: 600; box-shadow: 0 1px 4px #0002 }
+.banks + #modes { margin-top: 10px; padding-bottom: 15px }
+#parameter > * + label { margin-top: 7px }
+#guide { margin-top: 10px; font-size: 13px }
+#guide summary { cursor: pointer; font-weight: 550; padding: 4px 0 }
+#guide h3 { font-size: 14px; margin: 10px 0 0 }
+#guide p, #guide code { display: block; font-size: 13px; line-height: 1.48; margin-top: 8px }
+#guide code { font: 12px var(--mono); padding: 9px; border-radius: 5px; background: #f4f4f2; overflow-wrap: anywhere }
+aside:has(#guide:not([hidden])) :is(.data-heading,.mode-title) { margin-top: 12px }
+aside:has(#guide:not([hidden])) .data-heading { padding-top: 13px }
+@media (min-width: 861px) {
+	#lab:has(details[open]:not([hidden])) { overflow: clip }
+	#lab:has(details[open]:not([hidden])) .stage:not(.expanded *) { position: sticky; top: 0; height: 96svh }
+}

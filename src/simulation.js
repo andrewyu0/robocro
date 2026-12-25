@@ -1,3 +1,4 @@
+import { labs } from './labs/index.js'
 import { rigs, rest, stability } from './kinematics.js'
 import { dt, gaze, pick, pickState, follow, balance, wingCycle } from './controllers.js'
 
@@ -11,10 +12,12 @@ export function initial(mode = 'look', far = false, variant = 'natural') {
 		pose.heading = 44
 		leader.x = rig.pathRadius
 	}
-	return { mode, rig, variant, pose, leader, ticks: 0, time: 0, auto: true,
+	const s = { mode, rig, variant, pose, leader, ticks: 0, time: 0, auto: true,
 		target: { yaw: 5, pitch }, error: 0, samples: [], delay: 120,
 		pick: pickState(far, rig), path: 0, gap: rig.gap[0] + Math.floor((rig.gap[1]-rig.gap[0])/2), follow: { range: Math.hypot(leader.x-pose.x,pose.z), state: 'Approach' },
 		lean: 0, nudge: -10, stability: stability(0,rig), amplitude: 100, phase: 'Folded', history: [] }
+	if (labs[mode]) s.lab = labs[mode].init(s)
+	return s
 }
 
 export function step(s) {
@@ -23,6 +26,7 @@ export function step(s) {
 	p.hop = 0
 	p.blink = Math.max(0, 1 - Math.abs((t + 1) % 4.7 - 3.74) * 8)
 	switch (s.mode) {
+		default: labs[s.mode].step(s); break
 		case 'look':
 		case 'track': gaze(s); break
 		case 'pick': pick(s); break
@@ -46,7 +50,7 @@ export function step(s) {
 			look: [p.yaw, s.target.yaw], track: [p.yaw, s.target.yaw],
 			pick: [s.pick.error], follow: [s.follow.range, s.gap],
 			balance: [s.stability.margin, 0], wings: [p.shoulder, p.elbow]
-		}[s.mode]
+		}[s.mode] ?? labs[s.mode].sample(s)
 		s.history.push(pair)
 		if (s.history.length > 180) s.history.shift()
 	}
