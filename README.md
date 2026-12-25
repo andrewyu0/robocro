@@ -31,6 +31,7 @@ Start with **Foundations** for individual motions. Choose **Robotics labs** for 
 | [Kalman](https://andrewyu.co/robocro/#kalman) | Two-state constant-rate filter with 10 Hz Gaussian measurements and dropout | Angular estimate, ±2σ and matched RMS errors | Scripted sinusoidal truth, ideal neck within its limits. [Model](src/labs/kalman.js) |
 | [Calibrate](https://andrewyu.co/robocro/#calibrate) | Least-squares pinhole fit from 41 yaw observations | Focal length, center, residual and held-out error | Known bearings, one axis, no distortion. [Model](src/labs/calibrate.js) |
 | [Contact](https://andrewyu.co/robocro/#contact) | Admittance control or fixed indentation on a unilateral spring | Compression, normal force, stroke saturation | Quasistatic pad, ideal velocity control. [Model](src/labs/contact.js) |
+| [A* path](https://andrewyu.co/robocro/#planner) | Eight-neighbor A* with swept-disc edge tests | Search expansions, path length, clearance | Bounded grid for a circular base, no turn costs. [Model](src/labs/planner.js) |
 
 The plots show the most recent six seconds of simulation at 30 samples per second. The floor grid has 5 cm spacing. The scale bar follows the orthographic camera.
 

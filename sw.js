@@ -4,7 +4,7 @@ const version = prefix + 'v2'
 const files = [
 	'./', './index.html', './mark.svg', './style.css', './vendor/three-0.169.0.module.min.js',
 	...['anime', 'app', 'geometry', 'camera', 'controllers', 'kinematics', 'model', 'renderer', 'simulation',
-		'software', 'ui', 'labs/index', 'labs/sensor', 'labs/servo', 'labs/kalman', 'labs/calibrate', 'labs/contact'].map(name => './src/' + name + '.js')
+		'software', 'ui', 'labs/index', 'labs/sensor', 'labs/servo', 'labs/kalman', 'labs/calibrate', 'labs/contact', 'labs/planner'].map(name => './src/' + name + '.js')
 ].map(path => new URL(path, self.registration.scope).href)
 
 self.addEventListener('install', event => {
