@@ -4,7 +4,8 @@ const version = prefix + 'v2'
 const files = [
 	'./', './index.html', './mark.svg', './style.css', './vendor/three-0.169.0.module.min.js',
 	...['anime', 'app', 'geometry', 'camera', 'controllers', 'kinematics', 'model', 'renderer', 'simulation',
-		'software', 'ui', 'labs/index', 'labs/sensor', 'labs/servo', 'labs/kalman', 'labs/calibrate', 'labs/contact', 'labs/planner', 'labs/gait'].map(name => './src/' + name + '.js')
+		'software', 'ui', 'labs/index', 'labs/sensor', 'labs/servo', 'labs/kalman',
+		'labs/calibrate', 'labs/contact', 'labs/planner', 'labs/gait'].map(name => './src/' + name + '.js')
 ].map(path => new URL(path, self.registration.scope).href)
 
 self.addEventListener('install', event => {
@@ -19,15 +20,18 @@ self.addEventListener('activate', event => {
 	})())
 })
 self.addEventListener('fetch', event => {
-	if (event.request.method !== 'GET' || !files.includes(event.request.url)) return
+	// A capability fragment selects client state, but shares the same HTML.
+	const resource = new URL(event.request.url)
+	resource.hash = ''
+	if (event.request.method !== 'GET' || !files.includes(resource.href)) return
 	event.respondWith((async () => {
 		const cache = await caches.open(version)
 		try {
 			const response = await fetch(event.request)
-			if (response.ok) await cache.put(event.request, response.clone())
+			if (response.ok) await cache.put(resource.href, response.clone())
 			return response
 		} catch {
-			return cache.match(event.request)
+			return cache.match(resource.href)
 		}
 	})())
 })

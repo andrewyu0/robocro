@@ -54,6 +54,7 @@ export const calibrate = {
 		const solution = l.solution = fit(l.points)
 		if (solution) l.miss = Math.abs(solution.c + solution.f*check - pixel(check))
 	},
+	complete: ({lab:l}) => l.tick > 480,
 	sample({lab:l}) {
 		const p = l.points.at(-1), fit = l.solution
 		return [p?.y ?? null,fit ? fit.c + fit.f*p.x : null]

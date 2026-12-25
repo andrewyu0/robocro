@@ -25,8 +25,10 @@ export function step(s) {
 	const { pose: p, time: t } = s
 	p.hop = 0
 	p.blink = Math.max(0, 1 - Math.abs((t + 1) % 4.7 - 3.74) * 8)
+	const lab = labs[s.mode]
+	if (lab?.complete?.(s)) return
 	switch (s.mode) {
-		default: labs[s.mode].step(s); break
+		default: lab.step(s); break
 		case 'look':
 		case 'track': gaze(s); break
 		case 'pick': pick(s); break
@@ -45,12 +47,12 @@ export function step(s) {
 			s.phase = cycle.phase
 			break
 	}
-	if (s.ticks % 4 === 0) {
+	if (s.ticks % 4 === 0 || lab?.complete?.(s)) {
 		const pair = {
 			look: [p.yaw, s.target.yaw], track: [p.yaw, s.target.yaw],
 			pick: [s.pick.error], follow: [s.follow.range, s.gap],
 			balance: [s.stability.margin, 0], wings: [p.shoulder, p.elbow]
-		}[s.mode] ?? labs[s.mode].sample(s)
+		}[s.mode] ?? lab.sample(s)
 		s.history.push(pair)
 		if (s.history.length > 180) s.history.shift()
 	}

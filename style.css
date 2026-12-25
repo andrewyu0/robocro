@@ -213,3 +213,14 @@ aside:has(#guide:not([hidden])) .data-heading { padding-top: 13px }
 	#lab:has(details[open]:not([hidden])) { overflow: clip }
 	#lab:has(details[open]:not([hidden])) .stage:not(.expanded *) { position: sticky; top: 0; height: 96svh }
 }
+
+.sources { display: flex; gap: 18px; margin: 12px 0 5px }
+.sources a { gap: 4px; font-weight: 550 }
+.sources svg { width: 14px; height: 14px }
+@media (max-width: 860px) and (min-height: 640px) {
+	html:has(#experiments[aria-pressed=true]) { scroll-padding-top: min(44svh, 432px) }
+	#lab:has(#experiments[aria-pressed=true]) { overflow: clip }
+	#lab:has(#experiments[aria-pressed=true]) .stage:not(.expanded *) {
+		position: sticky; z-index: 2; top: 0; height: min(42svh, 420px); border-bottom: 1px solid var(--rule)
+	}
+}

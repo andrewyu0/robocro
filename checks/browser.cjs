@@ -173,8 +173,11 @@ async function exercise(page,touch) {
 	await hit('#toggle')
 	await page.locator('#range').press('Home')
 	await reading('Hold')
+	// Slow the brief retreat so it remains observable on software-rendered frames.
+	await page.selectOption('#speed','.5')
 	await page.locator('#range').press('End')
 	await reading('Back up')
+	await page.selectOption('#speed','2')
 	await reading('Hold')
 	console.log('PASS follower spacing, retreat and hold')
 	await mode('balance')

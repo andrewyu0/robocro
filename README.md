@@ -34,7 +34,20 @@ Start with **Foundations** for individual motions. Choose **Robotics labs** for 
 | [A* path](https://andrewyu.co/robocro/#planner) | Eight-neighbor A* with swept-disc edge tests | Search expansions, path length, clearance | Bounded grid for a circular base, no turn costs. [Model](src/labs/planner.js) |
 | [Gait](https://andrewyu.co/robocro/#gait) | World-locked stance, smooth swing, convex hull of active contacts | Support phase, current and worst static margin | Six prescribed steps, no dynamic fall model. [Model](src/labs/gait.js) |
 
-The plots show the most recent six seconds of simulation at 30 samples per second. The floor grid has 5 cm spacing. The scale bar follows the orthographic camera.
+The plots show up to six seconds of simulated time at 30 samples per second. Completed scans, routes and walks hold the last trace for inspection. The floor grid has 5 cm spacing. The scale bar follows the orthographic camera.
+
+## Run a controlled comparison
+
+Open a lab and expand **Experiment guide** for its equation, assumptions, source and tests. Reset with the circular arrow to restore defaults. Change one variable at a time.
+
+| Lab | Change one condition | What to check |
+|---|---|---|
+| Wing servo | Enable integral feedback after the 76° command settles | The 8° load error vanishes. A 15 mN·m torque limit makes the task infeasible. |
+| Kalman | Cut observations near a reversal | The filter keeps predicting. Covariance grows until measurements resume. Compare raw and filtered root mean square errors at matching observation times. |
+| Calibrate | Compare ±1° and ±24° with 5 px noise | Both residuals round to 4.4 px. The 30° miss falls from 10.4 to 0.9 px. A zero sweep cannot identify focal length. |
+| Contact | Request 1 N on a 3 N/cm spring, then enable feedback | The force falls from 3 N to 1 N as compression drops from 10 to 3.3 mm. |
+| A* path | Keep the 32 cm opening. Try buffers of 3, 9 and 14 cm. | Straight 128 cm path, roughly 179 cm detour, then no feasible path on the grid. |
+| Gait | Move lift-off from 50% to 15% of the step | A negative worst margin reveals a period of unsupported weight transfer, even if the final stance looks stable. |
 
 ## How the model works
 
@@ -72,10 +85,12 @@ For the optional browser suite, install Google Chrome and run these commands in 
 ```sh
 npm install --no-save --package-lock=false playwright@1.62.1
 npm run check:browser
+npm run check:labs
 npm run check:browser -- https://andrewyu.co/robocro/
+npm run check:labs -- https://andrewyu.co/robocro/
 ```
 
-The browser suite drives both models, desktop and emulated touch controls, mobile layout, subpath loading, software fallback and offline reload. The Node suite checks limits, IK, jaw transforms, contact eligibility, release, leg lengths, tracking, spacing, stability, wing bounds and reset reproducibility.
+The browser suite drives both models, desktop and emulated touch controls, mobile layout, subpath loading, software fallback and offline reload. The lab suite exercises each failure, recovery, guide and direct link. The Node suite checks the numerical models, limits, IK, jaw transforms, contact eligibility, release, leg lengths, tracking, spacing, stability, wing bounds and reset reproducibility.
 
 ## Source map
 
@@ -83,6 +98,7 @@ The browser suite drives both models, desktop and emulated touch controls, mobil
 |---|---|
 | [app](src/app.js) · [UI](src/ui.js) | Inputs, playback, model selection, telemetry and plots |
 | [Simulation](src/simulation.js) · [controllers](src/controllers.js) | Deterministic state, stepping, feedback and scripted waypoints |
+| [Robotics labs](src/labs/index.js) · [tests](tests/) | Controllers, sensor models, experiment guides and reference comparisons |
 | [Kinematics](src/kinematics.js) | Rig dimensions, joint limits, forward and inverse maps, contact and support geometry |
 | [Natural](src/model.js) · [Anime](src/anime.js) · [geometry](src/geometry.js) | Original procedural meshes, linked joints and pose application |
 | [Renderer](src/renderer.js) · [camera](src/camera.js) · [software](src/software.js) | Scene, inspection overlays, orbit controls and CPU rasterization |

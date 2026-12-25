@@ -82,6 +82,7 @@ export const gait = {
 		s.lab.tick++
 		evaluate(s,s.lab)
 	},
+	complete: ({lab:l}) => l.tick>=period*(steps+.5),
 	sample: ({lab:l}) => [l.margin,0],
 	data: ({lab:l}) => [
 		['Support',l.phase],['Static margin',l.margin.toFixed(2)+' cm'],['Worst margin',l.minimum.toFixed(2)+' cm']

@@ -90,6 +90,7 @@ export const planner = {
 			p.hop = Math.abs(p.step)*.7
 		}
 	},
+	complete: ({lab:l}) => l.next>=l.route.length,
 	sample: ({lab:l}) => [l.separation,l.buffer],
 	data: ({lab:l}) => [
 		['State / expanded',status(l)+' · '+l.visited.length],

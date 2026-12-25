@@ -98,7 +98,14 @@ export function panel(s, action) {
 	el('guide').hidden = !m.guide
 	if (m.guide) {
 		const [question, experiment, challenge, equation, assumptions] = m.guide
-		el('guide').innerHTML = '<summary>Experiment guide</summary><h3>'+question+'</h3><p>'+experiment+'</p><p>'+challenge+'</p><code>'+equation+'</code><p>'+assumptions+'</p>'
+		const repo = 'https://github.com/andrewyu0/robocro/blob/main/'
+		el('guide').innerHTML = `<summary>Experiment guide</summary>
+			<h3>${question}</h3><p>${experiment}</p><p>${challenge}</p>
+			<code>${equation}</code><p>${assumptions}</p>
+			<div class="sources">
+				<a href="${repo}src/labs/${s.mode}.js" target="_blank" rel="noopener">Model ${icon('external')}</a>
+				<a href="${repo}tests/${s.mode}.test.js" target="_blank" rel="noopener">Tests ${icon('external')}</a>
+			</div>`
 	}
 	el('title').textContent = m.title
 	el('explain').textContent = m.text
@@ -153,17 +160,26 @@ function plot(s,m) {
 	}
 	ctx.setTransform(f,0,0,f,0,0)
 	ctx.clearRect(0,0,w,h)
+	const [lo,hi] = m.bounds, samples = s.history.flat().filter(v => v != null)
+	const max = Math.max(hi,...samples), min = Math.min(lo,...samples)
+	const left = s.lab ? 29 : 0
+	if (left) {
+		ctx.font = '10px monospace'
+		ctx.fillStyle = '#64676a'
+		ctx.textAlign = 'right'
+		ctx.fillText(String(Number(max.toFixed(1))),left-5,9)
+		ctx.fillText(String(Number(min.toFixed(1))),left-5,h-2)
+	}
 	ctx.strokeStyle = '#e9eae7'
 	ctx.lineWidth = 1
 	ctx.setLineDash([])
 	ctx.beginPath()
 	for (let i=0;i<=6;i++) {
-		const x = Math.floor((w-1)*i/6)+.5, y = Math.floor((h-1)*i/6)+.5
+		const x = left + Math.floor((w-left-1)*i/6)+.5, y = Math.floor((h-1)*i/6)+.5
 		ctx.moveTo(x,0); ctx.lineTo(x,h)
-		ctx.moveTo(0,y); ctx.lineTo(w,y)
+		ctx.moveTo(left,y); ctx.lineTo(w,y)
 	}
 	ctx.stroke()
-	const [lo,hi] = m.bounds, max = Math.max(hi,...s.history.flat()), min = Math.min(lo,...s.history.flat())
 	m.plot.forEach((_,j) => {
 		ctx.beginPath()
 		ctx.strokeStyle = j ? '#f45219' : '#25272b'
@@ -171,7 +187,7 @@ function plot(s,m) {
 		ctx.setLineDash(j ? [4,3] : [])
 		s.history.forEach((v,i) => {
 			if (v[j] == null) return
-			const x = (i+180-s.history.length)/179 * (w-4)+2, y = 4+(h-8)*(max-v[j])/(max-min)
+			const x = left+(i+180-s.history.length)/179 * (w-left-4)+2, y = 4+(h-8)*(max-v[j])/(max-min)
 			ctx.lineTo(x,y)
 		})
 		ctx.stroke()
