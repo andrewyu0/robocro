@@ -218,7 +218,7 @@ export function viewport(moveTarget) {
 	}
 	function guides() {
 		const origin = project(vec(0,0,0))
-		const base = { x: w < 610 ? 39 : 44, y: h-(w < 610 ? 97 : 48) }
+		const base = { x: w < 610 ? 39 : 44, y: w < 610 ? view.controlsTop-22 : h-48 }
 		const axes = [vec(1,0,0),vec(0,1,0),vec(0,0,1)]
 		fg.font = '10px monospace'
 		fg.textAlign = 'center'
@@ -232,7 +232,7 @@ export function viewport(moveTarget) {
 		})
 		dot(fg,base,2.4,'#424548')
 		const cm = view.scale > 24 ? 2 : view.scale < 8 ? 10 : 5
-		const x = w - 22, left = x - cm*view.scale, y = h - (w < 610 ? 85 : 30)
+		const x = w - 22, left = x - cm*view.scale, y = w < 610 ? view.controlsTop-13 : h-30
 		path(fg,[{x:left,y:y-5},{x:left,y},{x,y},{x,y:y-5}],'#64666a',1)
 		fg.fillText(cm+' cm',(left+x)/2,y-11)
 	}

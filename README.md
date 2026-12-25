@@ -14,7 +14,12 @@ ROBOCRO is a browser-based robotics simulator for exploring kinematics and feedb
 - In **Pick & place**, enable **Joints** and slow playback to 0.25×. The Natural model shows the right knee and hock angles as the beak descends. Move the peanut out of reach to see the grasp fail.
 - Drag the scene to orbit. Scroll or pinch to zoom around the cursor or touch midpoint. Shift-drag or move two fingers together to pan. With the viewport focused, use the arrow keys, +, − and Home.
 - **Reset view** restores the camera. The circular arrow resets simulated time and parameters. Choose **Wireframe** to inspect the meshes.
+- Drag the orange **0–1 slider** under the crow to pause and scrub the current run. Press **Play** to continue from that sample. With the slider focused, **←** and **→** move one simulation tick (1/120 s). **Home** jumps to the start and **End** to the last sample. The map, pose, sensors and graph rewind together.
 - Playback loops by default. Finished trials hold their result for 1.5 simulated seconds, then repeat with your controls and camera intact. **Pause** freezes the motion and the countdown. **Play** resumes where you left off. Balance repeats its nudge, Wing servo reverses the target and Contact lifts the beak for another press. Continuous modes keep running. Manual target and leader switches still override automatic motion.
+
+**Try a rewind.** Open [Mapping](https://andrewyu.co/robocro/#mapping). Drag to 1 to see the final grid, then back to 0.5 to see exactly what was known after six seconds. In [Pick & place](https://andrewyu.co/robocro/#pick), scrub around 0.286 and use the arrow keys to find the tick where the beak grips the peanut.
+
+For finite trials, 1 means the actual end of the run, including an early stop. When no route exists there is no motion to scrub. Continuous controls use the current cycle or observation window. The next window starts with the crow's previous state intact. Changing an experiment setting, issuing a command or dragging a target starts a fresh interval with the new input. Camera, speed and inspection controls keep the current interval.
 
 ## Learning order
 
@@ -147,10 +152,12 @@ npm run check:browser
 npm run check:labs
 npm run check:topics
 npm run check:loops
+npm run check:scrub
 npm run check:browser -- https://andrewyu.co/robocro/
 npm run check:labs -- https://andrewyu.co/robocro/
 npm run check:topics -- https://andrewyu.co/robocro/
 npm run check:loops -- https://andrewyu.co/robocro/
+npm run check:scrub -- https://andrewyu.co/robocro/
 ```
 
 The browser suite drives both models, desktop and emulated touch controls, mobile layout, subpath loading, software fallback and offline reload. The lab checks exercise failure, recovery, guides and direct links. The loop check pauses Mapping at its last sample, resumes at 4×, checks retained settings and exercises the expanded Foundations grid and Maps controls. The Node suite checks the numerical models, limits, IK, jaw transforms, contact eligibility, release, leg lengths, tracking, spacing, stability, wing bounds and reset reproducibility.
@@ -160,6 +167,7 @@ The browser suite drives both models, desktop and emulated touch controls, mobil
 | File | Responsibility |
 |---|---|
 | [app](src/app.js) · [UI](src/ui.js) | Inputs, playback, model selection, telemetry and plots |
+| [Timeline](src/timeline.js) · [seek tests](tests/timeline.test.js) | Run duration, snapshots and deterministic seeking in either direction |
 | [Simulation](src/simulation.js) · [controllers](src/controllers.js) | Deterministic state, stepping, feedback and scripted waypoints |
 | [Robotics labs](src/labs/index.js) · [tests](tests/) | Controllers, sensor models, experiment guides and reference comparisons |
 | [Kinematics](src/kinematics.js) | Rig dimensions, joint limits, forward and inverse maps, contact and support geometry |

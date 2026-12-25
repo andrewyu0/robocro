@@ -15,14 +15,21 @@ const animeHome = {
 export function orbit(element, onTarget) {
 	const camera = new T.OrthographicCamera(-1, 1, 1, -1, .1, 450)
 	const center = new T.Vector3()
-	let yaw, elevation, height, width, zoom, scale, mode
+	let yaw, elevation, height, width, zoom, scale, mode, lift, controls
 	let w = 1, h = 1, draggingTarget = false
 	function update() {
-		scale = Math.min(w / width, h / height) * zoom
+		// Frame the work area just above the controls. Anchor to the default
+		// framing so moving, orbiting or zooming never moves the scrub target.
+		const fit = Math.min(w / width, Math.max(h*.55,h-82) / height)
+		lift = Math.min(34,h*.11)
+		const below = Math.max(10, Math.round(h/2+lift-.42*fit*height-84))
+		element.parentElement.style.setProperty('--deck-bottom',below+'px')
+		controls = h - below - 84
+		scale = fit * zoom
 		camera.left = -w / (2 * scale)
 		camera.right = -camera.left
-		camera.top = h / (2 * scale)
-		camera.bottom = -camera.top
+		camera.top = (h/2-lift) / scale
+		camera.bottom = (-h/2-lift) / scale
 		const a = yaw * rad, b = elevation * rad
 		camera.position.set(Math.sin(a) * Math.cos(b), Math.sin(b), Math.cos(a) * Math.cos(b))
 		camera.position.multiplyScalar(180).add(center)
@@ -54,7 +61,7 @@ export function orbit(element, onTarget) {
 	function magnify(anchor, factor) {
 		const old = zoom
 		zoom = clamp(zoom * factor, .53, 4.5)
-		pan((w / 2 - anchor.x) * (1 - old / zoom), (h / 2 - anchor.y) * (1 - old / zoom))
+		pan((w / 2 - anchor.x) * (1 - old / zoom), (h / 2 - lift - anchor.y) * (1 - old / zoom))
 		update()
 	}
 	const pointers = new Map()
@@ -117,5 +124,5 @@ export function orbit(element, onTarget) {
 		update()
 	})
 	reset('look')
-	return { camera, project, reset, resize, get scale() { return scale } }
+	return { camera, project, reset, resize, get scale() { return scale }, get controlsTop() { return controls } }
 }

@@ -1,16 +1,50 @@
 import { labs } from './labs/index.js'
-import { initial, playbackStep } from './simulation.js'
+import { initial } from './simulation.js'
+import { timeline } from './timeline.js'
 import { dt } from './controllers.js'
 import { clamp } from './kinematics.js'
 import { viewport } from './renderer.js'
 import { modes, setup, panel, update, icon, el } from './ui.js'
 
-let state, variant = 'natural', running = true, accumulator = 0, last, joints = false, wire = false
+let state, tape, variant = 'natural', running = true, accumulator = 0, last, joints = false, wire = false
+const scrub = el('scrub')
 const view = viewport((dx,dy) => {
 	state.auto = false
 	state.target.yaw = clamp(state.target.yaw + dx * 4, -45, 45)
 	state.target.pitch = clamp(state.target.pitch - dy * 3, -39, 30)
+	edited()
 })
+function edited() {
+	tape.begin()
+	accumulator = 0
+}
+function showPosition() {
+	const progress = tape.position
+	scrub.disabled = !tape.length
+	scrub.value = progress
+	scrub.setAttribute('aria-valuetext',tape.length ? progress.toFixed(3)+' of 1, '+state.time.toFixed(2)+' seconds' : 'No route')
+	scrub.parentElement.style.setProperty('--position',progress)
+	el('position').value = progress.toFixed(3)
+}
+function seek(position) {
+	if (running) play(false)
+	accumulator = 0
+	tape.seek(position)
+	showPosition()
+	dirty = true
+}
+scrub.onpointerdown = () => { if (running) play(false) }
+scrub.oninput = () => seek(scrub.valueAsNumber)
+scrub.onkeydown = e => {
+	if (e.key==='Home' || e.key==='End') {
+		e.preventDefault()
+		seek(e.key==='Home' ? 0 : 1)
+	} else if (['ArrowLeft','ArrowDown','ArrowRight','ArrowUp'].includes(e.key)) {
+		e.preventDefault()
+		const sign = e.key==='ArrowLeft' || e.key==='ArrowDown' ? -1 : 1
+		seek(tape.position + sign/tape.length)
+	}
+}
 function play(on) {
 	running = on
 	const label = on ? 'Pause' : 'Play'
@@ -23,8 +57,10 @@ function play(on) {
 function reset(mode, far = false) {
 	accumulator = 0
 	state = initial(mode, far, variant)
-	panel(state, action)
+	tape = timeline(state)
+	panel(state, action, edited)
 	update(state)
+	showPosition()
 }
 function action(type) {
 	state.commandTick = state.ticks
@@ -34,12 +70,14 @@ function action(type) {
 	} else if (state.mode === 'pick') {
 		reset('pick', type === 'toggle' ? !state.pick.far : state.pick.far)
 		if (type !== 'toggle') play(true)
+		return
 	} else if (type === 'Nudge') {
 		state.nudge = state.time
 		play(true)
 	} else {
 		state.auto = !state.auto
 	}
+	edited()
 }
 function select(mode) {
 	view.reset(mode, variant)
@@ -97,12 +135,13 @@ function frame(now) {
 	if (running && last !== undefined) {
 		accumulator += Math.min(.1,(now-last)/1000) * Number(el('speed').value)
 		while (accumulator >= dt) {
-			playbackStep(state)
+			tape.advance()
 			accumulator -= dt
 		}
 	}
 	last = now
 	view.draw(state,joints,wire)
+	showPosition()
 	if (!running || now-lastReadout >= 50) {
 		update(state)
 		lastReadout = now

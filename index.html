@@ -38,21 +38,29 @@
 					<button type="button" id="expand" title="Expand view" aria-label="Expand view" data-icon="expand"></button>
 				</div>
 				<div class="transport">
-					<button id="play" title="Pause" aria-label="Pause" data-icon="pause"></button>
-					<button id="restart" title="Restart simulation" aria-label="Restart simulation" data-icon="restart"></button>
-					<label class="speed" title="Playback speed">
-						<select id="speed" aria-label="Playback speed">
-							<option value=".25">0.25×</option>
-							<option value=".5">0.5×</option>
-							<option value="1" selected>1×</option>
-							<option value="2">2×</option>
-							<option value="4">4×</option>
-						</select>
-						<span data-icon="chevron"></span>
+					<label class="timeline">
+						<span aria-hidden="true">0</span>
+						<input id="scrub" type="range" min="0" max="1" step="0.0001" value="0" aria-label="Playback position" title="Drag to pause and seek. Arrow keys move one simulation step.">
+						<span aria-hidden="true">1</span>
+						<output for="scrub" id="position" aria-hidden="true">0.000</output>
 					</label>
-					<b></b>
-					<button id="joints" aria-pressed="false"><span data-icon="joints"></span>Joints</button>
-					<button id="wire" aria-pressed="false"><span data-icon="wire"></span>Wireframe</button>
+					<div class="controls">
+						<button id="play" title="Pause" aria-label="Pause" data-icon="pause"></button>
+						<button id="restart" title="Restart simulation" aria-label="Restart simulation" data-icon="restart"></button>
+						<label class="speed" title="Playback speed">
+							<select id="speed" aria-label="Playback speed">
+								<option value=".25">0.25×</option>
+								<option value=".5">0.5×</option>
+								<option value="1" selected>1×</option>
+								<option value="2">2×</option>
+								<option value="4">4×</option>
+							</select>
+							<span data-icon="chevron"></span>
+						</label>
+						<b></b>
+						<button id="joints" aria-pressed="false"><span data-icon="joints"></span>Joints</button>
+						<button id="wire" aria-pressed="false"><span data-icon="wire"></span>Wireframe</button>
+					</div>
 				</div>
 			</div>
 			<aside>

@@ -9,6 +9,7 @@
     "check:browser": "node checks/browser.cjs",
     "check:labs": "node checks/labs.cjs",
     "check:topics": "node checks/topics.cjs",
-    "check:loops": "node checks/loops.cjs"
+    "check:loops": "node checks/loops.cjs",
+    "check:scrub": "node checks/scrub.cjs"
   }
 }

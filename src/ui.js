@@ -97,7 +97,7 @@ export function setup(select) {
 	}
 }
 
-export function panel(s, action) {
+export function panel(s, action, edited) {
 	const m = modes[s.mode], keys = Object.keys(modes)
 	const bank = bankOf(s.mode)
 	lastChoice[bank] = s.mode
@@ -162,6 +162,7 @@ export function panel(s, action) {
 			s.commandTick = s.ticks
 			params[key] = Number(input.value)
 			m.change?.(s,key)
+			edited()
 			show()
 		}
 		show()

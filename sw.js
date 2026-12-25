@@ -1,10 +1,10 @@
 // Cache only this simulator's runtime files, within this installation's scope.
 const prefix = 'robocro-' + self.registration.scope + '-'
-const version = prefix + 'v4'
+const version = prefix + 'v5'
 const files = [
 	'./', './index.html', './mark.svg', './style.css', './vendor/three-0.169.0.module.min.js',
 	...['anime', 'app', 'geometry', 'camera', 'controllers', 'kinematics', 'model', 'renderer', 'simulation',
-		'software', 'ui', 'labs/index', 'labs/sensor', 'labs/servo', 'labs/kalman',
+		'software', 'timeline', 'ui', 'labs/index', 'labs/sensor', 'labs/servo', 'labs/kalman',
 		'labs/calibrate', 'labs/contact', 'labs/planner', 'labs/gait',
 		'labs/trial', 'labs/grid', 'labs/trajectory', 'labs/jacobian', 'labs/resonance', 'labs/gearing', 'labs/grip', 'labs/recovery',
 		'labs/stereo', 'labs/imu', 'labs/odometry', 'labs/localize', 'labs/mapping', 'labs/pursuit',
